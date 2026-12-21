@@ -468,6 +468,7 @@ bisher jedes Mal, bevor er fertig war:
 | #173 | 21.12.2026 | 10:54:25 | 10:54:29, 5 s danach | 10:55:20 | 51 s |
 | #174 | 21.12.2026 | 10:57:56 | 10:58:00, 5 s danach | 10:58:32 | 31 s |
 | #175 | 21.12.2026 | 12:35:19 | 12:35:24, 6 s danach | 12:36:24 | 60 s |
+| #176 | 21.12.2026 | 12:54:21 | spätestens 12:54:26 | 12:54:54 | mindestens 27 s |
 
 Die Zeilen #79 und #80 stammen aus der entfernten Fassung (`13b8148`); dort
 stehen sie ohne Uhrzeiten. #150 fehlt: eine Anhebung von Dependabot,
@@ -494,7 +495,8 @@ zugestellt 10:54:23, Merge 10:54:25 — die Zustellung kam 2 Sekunden nach
 dem Umschalten an, das Umschalten lag 4 Sekunden vor dem Merge. Bei #174
 dasselbe mit 1 Sekunde Zustellverzug: Ereignis 10:57:52, zugestellt 10:57:53,
 Merge 10:57:56, wieder 4 Sekunden. Bei #175 Ereignis 12:35:15, zugestellt
-12:35:17, Merge 12:35:19: zum dritten Mal 4 Sekunden. Die
+12:35:17, Merge 12:35:19: zum dritten Mal 4 Sekunden. Bei #176 Ereignis
+12:54:17, zugestellt 12:54:18, Merge 12:54:21: zum vierten Mal. Die
 Reihenfolge schwankt also, ein fester Verzug ist es nicht. «Höchstens davor» bleibt wahr, gibt dort aber keine
 Untergrenze mehr her; belegt ist nur, dass «ready» vor dem
 Merge lag, weil sich ein Draft nicht mergen lässt. Die Zustellung hinkt also
@@ -502,13 +504,14 @@ nicht nur dem gemeldeten Ereignis hinterher (die Merge-Meldung zu #110 kam um
 13:02:10, 11 Sekunden nach dem Merge), sie kann sogar hinter dem *nächsten*
 liegen. Bei #104
 («ready» zugestellt 11:56:03, also mindestens 2 Sekunden) und #109 (04:56:31,
-mindestens 1 Sekunde) fehlt die Startzeit: Codex überschreibt seinen
-Statuskasten, und gelesen wurde er erst, als dort `Completed` stand. Bei #171
+mindestens 1 Sekunde) und #176 fehlt die Startzeit: Codex überschreibt seinen
+Statuskasten, und gelesen wurde er erst, als dort `Completed` stand — bei #176
+um 12:55:19, 25 Sekunden nach dem Ende. Bei #171
 («ready» zugestellt 10:14:22, mindestens 3 Sekunden) fehlt sie aus einem
 anderen Grund: Der Kasten wurde zwar im Zustand `Running` gelesen, die Ausgabe
 dieser Abfragen beim Filtern aber verworfen — ein Fehler der Messung, nicht
 der Quelle. Belegt ist
-nur, wann der Kasten angelegt wurde (11:56:12, 04:56:37 bzw. 10:14:37); der Start liegt
+nur, wann der Kasten angelegt wurde (11:56:12, 04:56:37, 10:14:37 bzw. 12:54:26); der Start liegt
 höchstens davor, die Dauer ist deshalb nur nach unten begrenzt. Wie weit
 davor, zeigen #110 bis #117, #119 bis #138, #140 bis #149, #151 bis #169 und #172 bis #175, bei denen beides belegt ist:
 Start 13:02:04.327, 19:22:30.320, 08:54:13.383, 09:14:49.978, 09:22:55.487,
@@ -519,11 +522,11 @@ Kasten angelegt 13:02:07, 19:22:35, 08:54:15, 09:14:52, 09:22:57, 09:55:23,
 11:13:38, 16:58:51, 09:26:42, 09:44:04, 18:13:20, 18:22:25, 18:33:27,
 18:38:57, 18:57:38, 10:58:26, 03:44:34, 03:51:09, 04:15:52, 05:29:04, 06:47:31, 13:23:20, 02:57:03, 03:30:28, 03:40:47, 04:10:20, 04:35:26, 04:38:37, 04:49:20, 05:34:41, 05:42:39, 08:07:13, 10:28:03, 07:39:21, 04:54:08, 09:39:57, 11:54:01, 06:05:38, 08:04:49, 03:50:32, 03:55:35, 04:00:14, 04:03:46, 04:06:09, 04:13:36, 05:17:54, 12:56:54, 11:50:12, 13:00:24, 13:04:06, 06:59:20, 10:16:22, 06:19:56, 07:23:36, 18:41:23, 18:46:24, 18:54:03, 10:19:18, 10:54:33, 10:58:04 und 12:35:27,
 also rund 3, 5, 2, 2, 2, 2, 1, 1, 1, 3, 2, 3, 1, 1, 3, 3, 4, 1, 1, 1, 1, 2, 4, 1,
-1, 1, 1, 3, 1, 4, 3, 2, 4, 4, 1, 2, 5, 1, 2, 3, 3, 4, 3, 3, 2, 1, 3, 3, 3, 2, 2, 2, 4, 2, 2, 2, 1, 3, 3, 3 und 2 Sekunden später. Die echten Dauern von #104, #109 und #171 dürften um einen
+1, 1, 1, 3, 1, 4, 3, 2, 4, 4, 1, 2, 5, 1, 2, 3, 3, 4, 3, 3, 2, 1, 3, 3, 3, 2, 2, 2, 4, 2, 2, 2, 1, 3, 3, 3 und 2 Sekunden später. Die echten Dauern von #104, #109, #171 und #176 dürften um einen
 solchen Betrag über der Untergrenze liegen; gemessen ist das nicht. Diese
 Untergrenze rechnet vom *Ende* der angegebenen Sekunde: `created_at` ist auf
 ganze Sekunden abgeschnitten, das Fertig-Datum trägt Bruchteile
-(11:57:05.988, 04:57:30.408, 10:15:11.954). Daraus folgen 53, 52 und 34 s — #104 stand zuerst mit
+(11:57:05.988, 04:57:30.408, 10:15:11.954, 12:54:54.221). Daraus folgen 53, 52, 34 und 27 s — #104 stand zuerst mit
 54 s da, gerechnet vom Anfang der Sekunde und damit eine knappe Sekunde zu
 hoch. Wer den Start braucht, liest den Kasten, solange er `Running` zeigt — bei
 #105 bis #108, #110 bis #117, #119 bis #138, #140 bis #149, #151 bis #169 und #172 bis #175 so gemacht, dort ist
@@ -542,13 +545,13 @@ Ausnahme war. Wer den Start braucht, kann sich also nicht mehr darauf
 verlassen, dass ein `Running`-Kasten erscheint. Beim nächsten, #140, erschien
 er wieder, rund 1 Sekunde nach dem Start.
 
-- **Fünfundsiebzig Reviews, fünfundsiebzigmal befundlos, fünfundsiebzigmal auf genau dem gemergten Commit.**
+- **Sechsundsiebzig Reviews, sechsundsiebzigmal befundlos, sechsundsiebzigmal auf genau dem gemergten Commit.**
   Das ist die Reihenfolge, die zufällig passte, kein Ablauf, der es
   sicherstellt: Ein Push nach dem «ready» hätte einen Review hinterlassen, der
   einen älteren Head prüft als den gemergten, und gemergt war jedes Mal, bevor
   einer fertig sein konnte.
-- **Dauer 31 s bis 2 min 29 s**, einundsiebzig Messungen, dazu #104, #109
-  und #171 mit mindestens 53, 52 und 34 s und #139 ohne Wert. Zehn fallen heraus: #114 mit 35 s, #117 mit 39 s,
+- **Dauer 31 s bis 2 min 29 s**, einundsiebzig Messungen, dazu #104, #109,
+  #171 und #176 mit mindestens 53, 52, 34 und 27 s und #139 ohne Wert. Zehn fallen heraus: #114 mit 35 s, #117 mit 39 s,
   #124 mit 35 s, #128 mit 36 s, #138 mit 35 s, #143 mit 35 s, #145 mit 35 s, #151 mit 36 s, #159 mit 37 s und #174 mit 31 s, sonst nie unter 46 s, alle bei einem Diff derselben Art
   wie seit #102 (nur die CLAUDE.md, rund 20 Zeilen hinzu und weg). Dazwischen
   und danach lagen #115 und #116 mit 1 min 1 s und 53 s, #119 bis #123 mit 55,
@@ -599,29 +602,31 @@ er wieder, rund 1 Sekunde nach dem Start.
   #172, wieder ein CLAUDE.md-Diff, lag mit 55 s in der langen Gruppe,
   #173 mit 51 s zwischen beiden Gruppen. #174 dauerte 31 s, so kurz wie
   keiner davor und 4 s unter der kurzen Gruppe, bei einem Diff derselben Art.
-  #175 lag mit 60 s wieder in der langen Gruppe.
+  #175 lag mit 60 s wieder in der langen Gruppe. #176 dauerte mindestens
+  27 s, eine Untergrenze ohne belegten Start; ob er unter den 31 s von #174
+  lag, gibt sie nicht her.
   Gemergt wurde jedes Mal schneller: #79 und #80 nach
   3 und 8 Sekunden; bei #79, #83, #101 bis #103, #105 bis #108, #110 bis
   #117, #119 bis #138, #140 bis #149, #151 bis #155, #157 bis #169 und #172 bis #175 begann der Review erst nach dem Merge, sonst 2 bis
-  7 Sekunden danach, bei #132, #145 und #155 nach 8, bei #165 nach 9, bei #122 erst nach 11. Bei #104, #109 und #171 ist das nicht belegt — der
-  Start lag spätestens 7, 5 bzw. 12 Sekunden nach dem Merge, vielleicht auch
+  7 Sekunden danach, bei #132, #145 und #155 nach 8, bei #165 nach 9, bei #122 erst nach 11. Bei #104, #109, #171 und #176 ist das nicht belegt — der
+  Start lag spätestens 7, 5, 12 bzw. 5 Sekunden nach dem Merge, vielleicht auch
   davor. Bei #139 fehlt der Start ganz. #156 ist der erste belegte Fall
   mit Start *vor* dem Merge: 6 s nach «ready» (04:06:00), 46 s vor dem
   Merge (04:06:52). Fertig war er auch dort erst nach dem Merge.
-- **Die 👍-Reaktion kam bei keinem der fünfundsiebzig** (`reactions.total_count: 0`),
+- **Die 👍-Reaktion kam bei keinem der sechsundsiebzig** (`reactions.total_count: 0`),
   obwohl der Infokasten sie bei jedem ankündigt.
-- **Neu: ein maschinenlesbarer Zustand im Statuskasten.** Bei #101 bis #117, #119 bis #149, #151 bis #169 und #171 bis #175
+- **Neu: ein maschinenlesbarer Zustand im Statuskasten.** Bei #101 bis #117, #119 bis #149, #151 bis #169 und #171 bis #176
   trägt der Kommentar unter dem Marker `<!-- codex-pull-request-review-summary -->` einen
   zweiten, `<!-- codex-review-state:v1 {…} -->`, mit `status`, `commit_sha`,
   `has_any_findings` und `has_unresolved_findings` (dazu ein leerer Block
   `security_review`). Bei #83 am 14.9. fehlte er noch; seit wann es ihn gibt,
-  ist dazwischen nicht gemessen. Bei allen zweiundsiebzig stimmte er mit dem Rest überein:
+  ist dazwischen nicht gemessen. Bei allen dreiundsiebzig stimmte er mit dem Rest überein:
   `completed`, `has_any_findings: false`, `get_reviews == []`. Ungemessen
   bleibt, wie er bei einem Befund aussieht. Vor dem Merge reicht damit eine
   Zeile statt Prosa: `status` ist `completed` und `commit_sha` ist der Head.
 - **Die Prosa um den Marker bleibt nicht stehen.** Bei #104 am 4.11. trug der
   Kasten noch die Überschrift `## Codex Review Summary`; bei #105 bis #117 und #119
-  bis #149, #151 bis #169 und #171 bis #175 am 7., 8., 11., 13., 14., 16., 22., 23., 24., 25., 26., 27. und 30.11. sowie am 1., 3., 4., 7., 8., 9., 12. und 21.12. steckt er in einem aufklappbaren `<details>`-Block mit der Zeile «Codex Review
+  bis #149, #151 bis #169 und #171 bis #176 am 7., 8., 11., 13., 14., 16., 22., 23., 24., 25., 26., 27. und 30.11. sowie am 1., 3., 4., 7., 8., 9., 12. und 21.12. steckt er in einem aufklappbaren `<details>`-Block mit der Zeile «Codex Review
   Summary: 🔄 Running» bzw. «✅ Completed». Der Marker darüber war in beiden
   Fällen gleich. Wer den Zustand auslesen will, liest also den Marker, nicht
   die Überschrift: Die hat sich in drei Tagen geändert, der Marker nicht.
