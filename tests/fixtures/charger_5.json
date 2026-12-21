@@ -1,0 +1,360 @@
+{
+  "data": [
+    {
+      "country_code": "CH",
+      "party_id": "MIG",
+      "id": "dd6c2dcc-24dd-4ff4-9311-509408505894",
+      "publish": true,
+      "name": "Denner Partner | Lengnau",
+      "address": "Jungfraustrasse 2",
+      "city": "Lengnau",
+      "postal_code": "2543",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "47.1795675",
+        "longitude": "7.3698933"
+      },
+      "related_locations": [
+        {
+          "latitude": "47.17987",
+          "longitude": "7.3695954",
+          "name": {
+            "language": "en",
+            "text": "Entrance"
+          }
+        }
+      ],
+      "evses": [
+        {
+          "uid": "3118dd39-2794-4165-b933-80aaf5479bce",
+          "evse_id": "CH*MIG*E249785",
+          "status": "AVAILABLE",
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "2be67d3b-d9f1-375f-8726-2ee103a9503b",
+              "standard": "IEC_62196_T2_COMBO",
+              "format": "CABLE",
+              "power_type": "DC",
+              "max_voltage": 1000,
+              "max_amperage": 150,
+              "max_electric_power": 50000,
+              "tariff_ids": [
+                "bfa384ec-98d7-4d77-9532-5bace2519b9c",
+                "5aac47c9-c633-4f1a-ae03-46ecc4bcfa8c"
+              ],
+              "last_updated": "2026-11-12T15:25:30Z"
+            }
+          ],
+          "coordinates": {
+            "latitude": "47.1795675",
+            "longitude": "7.3698933"
+          },
+          "last_updated": "2026-12-18T07:43:55Z"
+        },
+        {
+          "uid": "86513822-c4ed-4f5d-bae4-1d977ae918b0",
+          "evse_id": "CH*MIG*E249786",
+          "status": "AVAILABLE",
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "77bbf1cb-e9d8-3a62-af88-eeb9e86b9fda",
+              "standard": "IEC_62196_T2_COMBO",
+              "format": "CABLE",
+              "power_type": "DC",
+              "max_voltage": 1000,
+              "max_amperage": 150,
+              "max_electric_power": 50000,
+              "tariff_ids": [
+                "bfa384ec-98d7-4d77-9532-5bace2519b9c",
+                "5aac47c9-c633-4f1a-ae03-46ecc4bcfa8c"
+              ],
+              "last_updated": "2026-11-12T15:25:33Z"
+            }
+          ],
+          "coordinates": {
+            "latitude": "47.1795675",
+            "longitude": "7.3698933"
+          },
+          "last_updated": "2026-12-18T07:43:55Z"
+        }
+      ],
+      "operator": {
+        "name": "Migrol AG | Hauptkonto Elektro"
+      },
+      "facilities": [
+        "SUPERMARKET"
+      ],
+      "time_zone": "Europe/Zurich",
+      "opening_times": {
+        "twentyfourseven": true
+      },
+      "charging_when_closed": true,
+      "energy_mix": {
+        "is_green_energy": false
+      },
+      "last_updated": "2026-12-18T07:43:56Z"
+    },
+    {
+      "country_code": "CH",
+      "party_id": "MIG",
+      "id": "ddeb015d-6089-4b50-aa65-850990f5fd52",
+      "publish": true,
+      "name": "Migros | Morges",
+      "address": "Rue de la Gare 25",
+      "city": "Morges",
+      "postal_code": "1110",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "46.5101322",
+        "longitude": "6.4942116"
+      },
+      "related_locations": [
+        {
+          "latitude": "46.5108558",
+          "longitude": "6.4935678",
+          "name": {
+            "language": "en",
+            "text": "Entrance"
+          }
+        }
+      ],
+      "evses": [
+        {
+          "uid": "2fd9cefd-ca2f-4a23-8b8d-fc3da50be2a6",
+          "evse_id": "CH*MIG*E247859",
+          "status": "AVAILABLE",
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "e0eeb27d-2962-37d1-be97-04be2f470d5f",
+              "standard": "IEC_62196_T2_COMBO",
+              "format": "CABLE",
+              "power_type": "DC",
+              "max_voltage": 1000,
+              "max_amperage": 150,
+              "max_electric_power": 50000,
+              "tariff_ids": [
+                "4af220a8-f391-41d5-b448-bb877ca5eb35",
+                "ce65e4d5-8d83-4161-a0f3-5177732f3437"
+              ],
+              "last_updated": "2025-07-25T14:19:34Z"
+            }
+          ],
+          "coordinates": {
+            "latitude": "46.5101322",
+            "longitude": "6.4942116"
+          },
+          "last_updated": "2026-12-18T11:08:43Z"
+        },
+        {
+          "uid": "9101286e-db14-4cee-b796-84cdfe197fbe",
+          "evse_id": "CH*MIG*E247857",
+          "status": "AVAILABLE",
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "75c136b6-f1fd-3a89-a9a3-71fecc613cce",
+              "standard": "IEC_62196_T2_COMBO",
+              "format": "CABLE",
+              "power_type": "DC",
+              "max_voltage": 1000,
+              "max_amperage": 150,
+              "max_electric_power": 50000,
+              "tariff_ids": [
+                "4af220a8-f391-41d5-b448-bb877ca5eb35",
+                "ce65e4d5-8d83-4161-a0f3-5177732f3437"
+              ],
+              "last_updated": "2025-07-25T14:19:33Z"
+            }
+          ],
+          "coordinates": {
+            "latitude": "46.5101322",
+            "longitude": "6.4942116"
+          },
+          "last_updated": "2026-12-18T10:53:55Z"
+        },
+        {
+          "uid": "b1556592-583e-4c69-b7ff-21968fb75ce1",
+          "evse_id": "CH*MIG*E247856",
+          "status": "AVAILABLE",
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "c88f4bec-3329-3c14-a825-8633793b2c1a",
+              "standard": "IEC_62196_T2_COMBO",
+              "format": "CABLE",
+              "power_type": "DC",
+              "max_voltage": 1000,
+              "max_amperage": 150,
+              "max_electric_power": 50000,
+              "tariff_ids": [
+                "4af220a8-f391-41d5-b448-bb877ca5eb35",
+                "ce65e4d5-8d83-4161-a0f3-5177732f3437"
+              ],
+              "last_updated": "2025-07-25T14:19:32Z"
+            }
+          ],
+          "coordinates": {
+            "latitude": "46.5101322",
+            "longitude": "6.4942116"
+          },
+          "last_updated": "2026-12-18T10:53:55Z"
+        }
+      ],
+      "operator": {
+        "name": "Migrol AG | Hauptkonto Elektro"
+      },
+      "facilities": [
+        "SUPERMARKET"
+      ],
+      "time_zone": "Europe/Zurich",
+      "opening_times": {
+        "twentyfourseven": false,
+        "regular_hours": [
+          {
+            "weekday": 1,
+            "period_begin": "07:30",
+            "period_end": "20:30"
+          },
+          {
+            "weekday": 2,
+            "period_begin": "07:30",
+            "period_end": "20:30"
+          },
+          {
+            "weekday": 3,
+            "period_begin": "07:30",
+            "period_end": "20:30"
+          }
+        ]
+      },
+      "charging_when_closed": true,
+      "energy_mix": {
+        "is_green_energy": false
+      },
+      "last_updated": "2026-12-18T11:08:43Z"
+    },
+    {
+      "country_code": "CH",
+      "party_id": "MIG",
+      "id": "ded956dd-b56a-4acf-958c-7cd44b8ef92b",
+      "publish": true,
+      "name": "Migros | Riazzino",
+      "address": "Via Cantonale 40",
+      "city": "Riazzino",
+      "postal_code": "6595",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "46.1751314",
+        "longitude": "8.8899553"
+      },
+      "related_locations": [
+        {
+          "latitude": "46.1754951",
+          "longitude": "8.8898079",
+          "name": {
+            "language": "en",
+            "text": "Entrance"
+          }
+        }
+      ],
+      "evses": [
+        {
+          "uid": "33788413-a0b5-4334-bccb-a09c03276836",
+          "evse_id": "CH*MIG*E249584",
+          "status": "AVAILABLE",
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "82275a57-6c59-3c47-9b67-c4adfc9f7e1d",
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 400,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "tariff_ids": [
+                "6438d6f7-7cf5-4525-ba28-d9df4af0ab50",
+                "cb92eb89-9361-46bc-bf44-9b5f55c7bff2"
+              ],
+              "last_updated": "2026-01-26T10:37:52Z"
+            }
+          ],
+          "coordinates": {
+            "latitude": "46.1751314",
+            "longitude": "8.8899553"
+          },
+          "last_updated": "2026-12-18T10:54:59Z"
+        },
+        {
+          "uid": "3b470356-d23a-4ee0-ac3d-11274a51898f",
+          "evse_id": "CH*MIG*E249585",
+          "status": "AVAILABLE",
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "9d9ceb30-79dd-3967-8a3c-61312351a183",
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 400,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "tariff_ids": [
+                "6438d6f7-7cf5-4525-ba28-d9df4af0ab50",
+                "cb92eb89-9361-46bc-bf44-9b5f55c7bff2"
+              ],
+              "last_updated": "2026-01-26T10:43:21Z"
+            }
+          ],
+          "coordinates": {
+            "latitude": "46.1751314",
+            "longitude": "8.8899553"
+          },
+          "last_updated": "2026-12-18T10:54:59Z"
+        }
+      ],
+      "operator": {
+        "name": "Migrol AG | Hauptkonto Elektro"
+      },
+      "facilities": [
+        "SUPERMARKET"
+      ],
+      "time_zone": "Europe/Zurich",
+      "opening_times": {
+        "twentyfourseven": true
+      },
+      "charging_when_closed": true,
+      "energy_mix": {
+        "is_green_energy": false
+      },
+      "last_updated": "2026-12-18T10:54:59Z"
+    }
+  ],
+  "status_code": 1000,
+  "status_message": "Success",
+  "timestamp": "2026-12-21T08:13:54.952Z"
+}

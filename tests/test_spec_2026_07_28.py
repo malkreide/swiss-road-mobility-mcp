@@ -333,12 +333,23 @@ async def test_kein_werkzeug_ruft_eine_abgekuendigte_faehigkeit() -> None:
     with warnings.catch_warnings(record=True) as gesammelt:
         warnings.simplefilter("always")
         with respx.mock:
-            respx.get(ev_charging.GEOJSON_URL).respond(
-                200, json={"features": [{"id": "st1", "geometry": {"coordinates": [8.54, 47.37]}, "properties": {}}]}
+            respx.get(ev_charging.LOCATIONS_URL).respond(
+                200,
+                json={
+                    "status_code": 1000,
+                    "data": [
+                        {
+                            "country_code": "CH",
+                            "party_id": "TST",
+                            "id": "st1",
+                            "name": "Station 1",
+                            "coordinates": {"latitude": "47.37", "longitude": "8.54"},
+                            "evses": [{"uid": "1", "evse_id": "CH*TST*E1", "status": "AVAILABLE", "connectors": []}],
+                        }
+                    ],
+                },
             )
-            respx.get(ev_charging.STATUS_URL).respond(
-                200, json={"EVSEStatuses": [{"EVSEStatusRecord": [{"EvseID": "st1", "EVSEStatus": "Available"}]}]}
-            )
+            respx.get(ev_charging.STATUS_URL).respond(200, json={"status_code": 1000, "data": []})
             async with connect(server.mcp) as client:
                 await client.call_tool(
                     "road_find_charger",

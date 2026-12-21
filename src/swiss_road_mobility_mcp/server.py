@@ -321,7 +321,8 @@ class ChargerStatusInput(BaseModel):
     station_ids: list[str] = Field(
         default=[],
         description=(
-            "List of charging station IDs to check (e.g., ['CH*SWI*E10382']). "
+            "Station IDs from road_find_charger (e.g., ['CH/SUI/46455']) or charging-point "
+            "EVSE IDs (e.g., ['CH*SUI*E1951']). "
             "Leave empty for overall statistics of ALL Swiss charging points."
         ),
         max_length=20,
@@ -559,6 +560,10 @@ async def road_charger_status(params: ChargerStatusInput) -> dict[str, Any]:
 # ===========================================================================
 
 
+# Endpunkte, die auf HEAD nicht antworten wie auf GET.
+GET_STATT_HEAD = frozenset({"shared_mobility_api", "ev_charging_status", "ev_charging_locations"})
+
+
 @mcp.tool(
     name="road_check_status",
     annotations={
@@ -586,13 +591,13 @@ async def road_check_status(ctx: Context) -> dict[str, Any]:
             "api_key_required": False,
         },
         "ev_charging_status": {
-            "url": ev_charging.STATUS_URL,
-            "description": "E-Ladestationen Echtzeit-Status",
+            "url": f"{ev_charging.STATUS_URL}?date_from={ev_charging.STATUS_SEIT}&limit=1",
+            "description": "E-Ladestationen Echtzeit-Status (BFE, OCPI)",
             "api_key_required": False,
         },
-        "ev_charging_geojson": {
-            "url": ev_charging.GEOJSON_URL,
-            "description": "E-Ladestationen Standorte (GeoJSON)",
+        "ev_charging_locations": {
+            "url": f"{ev_charging.LOCATIONS_URL}?limit=1",
+            "description": "E-Ladestationen Standorte (BFE, OCPI)",
             "api_key_required": False,
         },
         "datex2_traffic_situations": {
@@ -635,8 +640,10 @@ async def road_check_status(ctx: Context) -> dict[str, Any]:
             try:
                 # Bug #6 Fix: sharedmobility.ch API unterstützt kein HEAD.
                 # Lösung: GET verwenden und HTTP 405 als Warnsignal werten.
+                # Die OCPI-Schnittstelle des BFE beantwortet HEAD mit 404
+                # (gemessen 21.12.2026) — auch dort GET, mit limit=1.
                 # Alle anderen Endpunkte bleiben bei HEAD (schonender).
-                use_get = name == "shared_mobility_api"
+                use_get = name in GET_STATT_HEAD
                 if use_get:
                     resp = await test_client.get(info["url"])
                 else:
@@ -1634,7 +1641,7 @@ def data_sources_catalog() -> str:
                 },
                 {
                     "name": "ich-tanke-strom.ch",
-                    "host": "data.geo.admin.ch",
+                    "host": "api.emobility-prod.prometheon.bfe.admin.ch",
                     "api_key": False,
                     "domain": "EV charging (locations + realtime status)",
                 },

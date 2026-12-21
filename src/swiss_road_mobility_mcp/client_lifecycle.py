@@ -27,7 +27,10 @@ def build_client() -> MobilityHTTPClient:
     )
     client.register_limiter(
         "ev_charging",
-        RateLimiter(max_requests=10, window_seconds=60),
+        # Ein kalter Abruf der BFE-OCPI-Schnittstelle sind ~8 Anfragen
+        # (5 Seiten Standorte, 3 Seiten Status, gemessen 21.12.2026); die
+        # Quelle erlaubt 2000 je 5 Minuten und IP.
+        RateLimiter(max_requests=30, window_seconds=60),
     )
     return client
 

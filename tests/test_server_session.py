@@ -16,14 +16,26 @@ from mcp.client import Client as connect  # noqa: E402
 
 from swiss_road_mobility_mcp import ev_charging, server  # noqa: E402
 
-_GEO = {"features": [{"id": "st1", "geometry": {"coordinates": [8.5417, 47.3769]}, "properties": {}}]}
-_STATUS = {"EVSEStatuses": [{"EVSEStatusRecord": [{"EvseID": "st1", "EVSEStatus": "Available"}]}]}
+_LOCATIONS = {
+    "status_code": 1000,
+    "data": [
+        {
+            "country_code": "CH",
+            "party_id": "TST",
+            "id": "st1",
+            "name": "Station 1",
+            "coordinates": {"latitude": "47.3769", "longitude": "8.5417"},
+            "evses": [{"uid": "1", "evse_id": "CH*TST*E1", "status": "AVAILABLE", "connectors": []}],
+        }
+    ],
+}
+_STATUS = {"status_code": 1000, "data": []}
 
 
 @respx.mock
 async def test_find_charger_tool_via_session():
     """road_find_charger runs through a session (Context + progress) and returns data."""
-    respx.get(ev_charging.GEOJSON_URL).respond(200, json=_GEO)
+    respx.get(ev_charging.LOCATIONS_URL).respond(200, json=_LOCATIONS)
     respx.get(ev_charging.STATUS_URL).respond(200, json=_STATUS)
 
     async with connect(server.mcp) as client:

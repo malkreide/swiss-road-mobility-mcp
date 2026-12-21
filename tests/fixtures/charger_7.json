@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "country_code": "CH",
+      "party_id": "AGR",
+      "location_id": "s895671",
+      "evse_uid": "5018179",
+      "status": "AVAILABLE",
+      "last_updated": "2026-12-20T17:06:18Z"
+    },
+    {
+      "country_code": "CH",
+      "party_id": "IWB",
+      "location_id": "45205",
+      "evse_uid": "138611",
+      "status": "AVAILABLE",
+      "last_updated": "2026-12-20T17:06:37Z"
+    },
+    {
+      "country_code": "CH",
+      "party_id": "360",
+      "location_id": "64037",
+      "evse_uid": "208973",
+      "status": "AVAILABLE",
+      "last_updated": "2026-12-20T17:07:09Z"
+    }
+  ],
+  "status_code": 1000,
+  "status_message": "Success",
+  "timestamp": "2026-12-21T08:20:31.894Z"
+}

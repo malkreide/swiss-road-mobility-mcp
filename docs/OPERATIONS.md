@@ -11,7 +11,7 @@ spike cannot starve the host. Recommended baseline:
 
 | Resource | Baseline | Why |
 |---|---|---|
-| Memory | 256 MB limit / 128 MB reservation | In-memory caches (EV GeoJSON ~ a few MB) + headroom. OOM-kill caps a leak. |
+| Memory | 256 MB limit / 128 MB reservation | In-memory caches (EV locations from the BFE OCPI API, ~9 MB JSON) + headroom. OOM-kill caps a leak. |
 | CPU | 0.5 vCPU | I/O-bound; rarely CPU-bound. |
 | File descriptors (`nofile`) | 1024 soft / 2048 hard | Bounds concurrent sockets to upstreams. |
 | PIDs | 256 | Caps thread/process explosion. |

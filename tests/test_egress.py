@@ -32,6 +32,7 @@ class TestIsAllowed:
     def test_known_hosts_allowed(self):
         assert is_allowed("api.sharedmobility.ch")
         assert is_allowed("data.geo.admin.ch")
+        assert is_allowed("api.emobility-prod.prometheon.bfe.admin.ch")
         assert is_allowed("transport.opendata.ch")
 
     def test_unknown_hosts_blocked(self):

@@ -1,0 +1,40 @@
+{
+  "stations": [
+    {
+      "id": "8507000",
+      "name": "Bern",
+      "score": null,
+      "coordinate": {
+        "type": "WGS84",
+        "x": 46.948831,
+        "y": 7.439129
+      },
+      "distance": 40,
+      "icon": "train"
+    },
+    {
+      "id": "8507785",
+      "name": "Bern, Hauptbahnhof",
+      "score": null,
+      "coordinate": {
+        "type": "WGS84",
+        "x": 46.948997,
+        "y": 7.438527
+      },
+      "distance": 81,
+      "icon": "bus"
+    },
+    {
+      "id": "8576646",
+      "name": "Bern, Bahnhof",
+      "score": null,
+      "coordinate": {
+        "type": "WGS84",
+        "x": 46.948107,
+        "y": 7.440207
+      },
+      "distance": 109,
+      "icon": "tram"
+    }
+  ]
+}

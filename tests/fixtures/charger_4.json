@@ -1,0 +1,196 @@
+{
+  "data": [
+    {
+      "country_code": "CH",
+      "party_id": "SHE",
+      "id": "459",
+      "publish": true,
+      "name": "evpass Wolfhald Lichtensteig",
+      "address": "Parkhaus Wolfhalden AG, Wolfhaldenplatz, 9620",
+      "city": "Lichtensteig",
+      "postal_code": "9620",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "47.322713",
+        "longitude": "9.088076"
+      },
+      "evses": [
+        {
+          "uid": "1816",
+          "evse_id": "CH*SHE*E884*1",
+          "status": "AVAILABLE",
+          "connectors": [
+            {
+              "id": "1816",
+              "standard": "IEC_62196_T1",
+              "format": "CABLE",
+              "power_type": "AC_1_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 7400,
+              "tariff_ids": [
+                "d16718004e374efa3d0e2416ece33f53"
+              ],
+              "last_updated": "2026-12-01T21:00:30Z"
+            },
+            {
+              "id": "1817",
+              "standard": "IEC_62196_T2",
+              "format": "CABLE",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "tariff_ids": [
+                "d16718004e374efa3d0e2416ece33f53"
+              ],
+              "last_updated": "2026-12-01T21:00:30Z"
+            }
+          ],
+          "physical_reference": "evpass Wolfhald",
+          "last_updated": "2026-12-01T21:00:30Z"
+        }
+      ],
+      "operator": {
+        "name": "Shell"
+      },
+      "time_zone": "Europe/Berlin",
+      "opening_times": {
+        "twentyfourseven": true
+      },
+      "energy_mix": {
+        "is_green_energy": false
+      },
+      "last_updated": "2026-12-01T21:00:30Z"
+    },
+    {
+      "country_code": "CH",
+      "party_id": "SHE",
+      "id": "461",
+      "publish": true,
+      "name": "evpass Gemeinde-haus Mosnang",
+      "address": "Gemeinde Mosnang, Hinterdorfstrasse 6, 9607 M",
+      "city": "Mosnang",
+      "postal_code": "9607",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "47.363008",
+        "longitude": "9.038911"
+      },
+      "evses": [
+        {
+          "uid": "1820",
+          "evse_id": "CH*SHE*E886*1",
+          "status": "CHARGING",
+          "connectors": [
+            {
+              "id": "1820",
+              "standard": "IEC_62196_T1",
+              "format": "CABLE",
+              "power_type": "AC_1_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 7400,
+              "tariff_ids": [
+                "d16718004e374efa3d0e2416ece33f53"
+              ],
+              "last_updated": "2026-12-01T21:00:30Z"
+            },
+            {
+              "id": "1821",
+              "standard": "IEC_62196_T2",
+              "format": "CABLE",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "tariff_ids": [
+                "d16718004e374efa3d0e2416ece33f53"
+              ],
+              "last_updated": "2026-12-01T21:00:30Z"
+            }
+          ],
+          "physical_reference": "evpass Gemeinde-",
+          "last_updated": "2026-12-01T21:00:30Z"
+        }
+      ],
+      "operator": {
+        "name": "Shell"
+      },
+      "time_zone": "Europe/Berlin",
+      "opening_times": {
+        "twentyfourseven": true
+      },
+      "energy_mix": {
+        "is_green_energy": false
+      },
+      "last_updated": "2026-12-01T21:00:30Z"
+    },
+    {
+      "country_code": "CH",
+      "party_id": "SHE",
+      "id": "462",
+      "publish": true,
+      "name": "evpass Hotel Sternen",
+      "address": "Hotel Restaurant Sternen, Hauptstrasse 28, 96",
+      "city": "Nesslau",
+      "postal_code": "9650",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "47.223951",
+        "longitude": "9.199490"
+      },
+      "evses": [
+        {
+          "uid": "1822",
+          "evse_id": "CH*SHE*E887*1",
+          "status": "AVAILABLE",
+          "connectors": [
+            {
+              "id": "1822",
+              "standard": "IEC_62196_T1",
+              "format": "CABLE",
+              "power_type": "AC_1_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 7400,
+              "tariff_ids": [
+                "d16718004e374efa3d0e2416ece33f53"
+              ],
+              "last_updated": "2026-12-01T21:00:30Z"
+            },
+            {
+              "id": "1823",
+              "standard": "IEC_62196_T2",
+              "format": "CABLE",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "tariff_ids": [
+                "d16718004e374efa3d0e2416ece33f53"
+              ],
+              "last_updated": "2026-12-01T21:00:30Z"
+            }
+          ],
+          "physical_reference": "evpass Hotel Ste",
+          "last_updated": "2026-12-01T21:00:30Z"
+        }
+      ],
+      "operator": {
+        "name": "Shell"
+      },
+      "time_zone": "Europe/Berlin",
+      "opening_times": {
+        "twentyfourseven": true
+      },
+      "energy_mix": {
+        "is_green_energy": false
+      },
+      "last_updated": "2026-12-01T21:00:30Z"
+    }
+  ],
+  "status_code": 1000,
+  "status_message": "Success",
+  "timestamp": "2026-12-21T08:13:53.790Z"
+}

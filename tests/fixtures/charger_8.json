@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "country_code": "CH",
+      "party_id": "MIG",
+      "location_id": "d8b521a5-9ed3-4c64-8f47-bf46ebe7395d",
+      "evse_uid": "caf18470-ac46-4f9d-bdff-cbfb981c3693",
+      "status": "AVAILABLE",
+      "last_updated": "2026-12-21T08:16:02.512Z"
+    },
+    {
+      "country_code": "CH",
+      "party_id": "LDL",
+      "location_id": "edc5a856-f1d0-4c36-b58b-880c1bd2e800",
+      "evse_uid": "3c1ea558-f662-40a9-a4bc-42cb24296a4b",
+      "status": "AVAILABLE",
+      "last_updated": "2026-12-21T08:16:02Z"
+    },
+    {
+      "country_code": "CH",
+      "party_id": "360",
+      "location_id": "47105",
+      "evse_uid": "133790",
+      "status": "AVAILABLE",
+      "last_updated": "2026-12-21T08:16:01Z"
+    }
+  ],
+  "status_code": 1000,
+  "status_message": "Success",
+  "timestamp": "2026-12-21T08:20:32.171Z"
+}

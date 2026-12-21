@@ -3,46 +3,46 @@
     {
       "layerBodId": "ch.swisstopo.swisstlm3d-strassen",
       "layerName": "Strassen und Wege swissTLM3D",
-      "featureId": 47950415,
-      "id": 47950415,
+      "featureId": 46967412,
+      "id": 46967412,
       "properties": {
-        "strassenname": "Bahnhofplatz",
-        "objektart": 4,
-        "belagsart": 999998,
-        "verkehrsbedeutung": 999998,
-        "eigentuemer": 999997,
-        "verkehrsbeschraenkung": 999998,
-        "label": 4
-      }
-    },
-    {
-      "layerBodId": "ch.swisstopo.swisstlm3d-strassen",
-      "layerName": "Strassen und Wege swissTLM3D",
-      "featureId": 48848843,
-      "id": 48848843,
-      "properties": {
-        "strassenname": "Schweizerhofpassage",
-        "objektart": 20,
+        "strassenname": "Bollwerk",
+        "objektart": 8,
         "belagsart": 100,
-        "verkehrsbedeutung": 999998,
+        "verkehrsbedeutung": 200,
         "eigentuemer": 999997,
         "verkehrsbeschraenkung": 100,
-        "label": 20
+        "label": 8
       }
     },
     {
       "layerBodId": "ch.swisstopo.swisstlm3d-strassen",
       "layerName": "Strassen und Wege swissTLM3D",
-      "featureId": 48848845,
-      "id": 48848845,
+      "featureId": 46967420,
+      "id": 46967420,
       "properties": {
-        "strassenname": "Schweizerhofpassage",
-        "objektart": 11,
+        "strassenname": "Bahnhofplatz",
+        "objektart": 8,
         "belagsart": 100,
-        "verkehrsbedeutung": 999998,
+        "verkehrsbedeutung": 200,
         "eigentuemer": 999997,
-        "verkehrsbeschraenkung": 1900,
-        "label": 11
+        "verkehrsbeschraenkung": 100,
+        "label": 8
+      }
+    },
+    {
+      "layerBodId": "ch.swisstopo.swisstlm3d-strassen",
+      "layerName": "Strassen und Wege swissTLM3D",
+      "featureId": 46967421,
+      "id": 46967421,
+      "properties": {
+        "strassenname": "Bahnhofplatz",
+        "objektart": 8,
+        "belagsart": 100,
+        "verkehrsbedeutung": 200,
+        "eigentuemer": 999997,
+        "verkehrsbeschraenkung": 100,
+        "label": 8
       }
     }
   ]

@@ -1,64 +1,449 @@
 {
-  "type": "FeatureCollection",
-  "name": "Charging points for electric cars",
-  "comment": "For full download see https://github.com/SFOE/DIEMO-Documentation",
-  "crs": {
-    "type": "name",
-    "properties": {
-      "name": "EPSG:4326"
-    }
-  },
-  "features": [
+  "data": [
     {
-      "type": "Feature",
-      "id": "CH*CCI*E22078",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          6.055602,
-          46.23432
-        ]
+      "country_code": "FR",
+      "party_id": "073",
+      "id": "LOC_pwUfm",
+      "publish": true,
+      "name": "Luegetenstrasse 5\t6313\tMenzingen",
+      "address": "Luegetenstrasse 5\t",
+      "city": "Menzingen ",
+      "postal_code": "6313\t",
+      "state": "AG",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "47.178784",
+        "longitude": "8.592657"
       },
-      "properties": {
-        "location_id": "CH*CCI*E22078",
-        "Availability": "Unknown",
-        "symbology": "Unknown_False",
-        "description": "<div class=\"evse-data\">\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                Steckdose Typ 2\n                \n                <br />\n                \n                \n                22.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                Steckdose Typ 2\n                \n                <br />\n                \n                \n                22.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                Steckdose Typ 2\n                \n                <br />\n                \n                \n                22.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                Steckdose Typ 2\n                \n                <br />\n                \n                \n                22.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                Steckdose Typ 2\n                \n                <br />\n                \n                \n                22.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n</div>\n\n<div class=\"station-data\">\n    <table>\n        <tbody>\n            <tr>\n                <td class=\"cell-left\">Ladenetzwerk</td>\n                <td><a href=\"https://www.move.ch\" target=\"_blank\">Move</a></td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">Standort</td>\n                <td>SIG CERN Esplanade des Particules , 1217 Meyrin</td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">Authentifizierung</td>\n                <td>App, QR-Code, Smartphone, Direktzahlung, NFC RFID Classic, NFC RFID DESFire</td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">\n                    <a href=\"https://opendata.swiss/de/dataset/ladepreiskarte-swiss-emobility/resource/0e645dcd-d792-4e0e-b06e-d2c719606a09\"\n                        target=\"_blank\">Preis</a>\n                </td>\n                <td>\n                    \n                    0.57 CHF/kWh\n                    \n                </td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">Zugang</td>\n                <td>Öffentlich zugänglich, kostenpflichtig</td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">Fehlerhafte Angaben?</td>\n                <td><a href=\"https://www.uvek-gis.admin.ch/BFE/diemo/feedback/?stationids=CH*CCI*E22078,CH*CCI*E22076,CH*CCI*E22079,CH*CCI*E22077,CH*CCI*E22075\" target=\"_blank\">Rückmeldung senden</a></td>\n            </tr>\n        </tbody>\n    </table>\n</div>"
-      }
+      "parking_type": "PARKING_LOT",
+      "evses": [
+        {
+          "uid": "07b60442-c70b-4c41-8476-f208b64c12d4",
+          "evse_id": "FR*073*EPXUS590341SCH",
+          "status": "AVAILABLE",
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "07b60442-c70b-4c41-8476-f208b64c12d4",
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_1_PHASE",
+              "max_voltage": 400,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "tariff_ids": [
+                "f9585c32-6227-4bcb-be97-d105af99ca6c"
+              ],
+              "last_updated": "2026-10-30T09:09:15Z"
+            }
+          ],
+          "physical_reference": "CH*SCH*E0000237",
+          "last_updated": "2026-10-30T09:09:15Z"
+        },
+        {
+          "uid": "8186592e-a77e-4c23-b8e2-507da5f749d1",
+          "evse_id": "FR*073*EGBML590339SCH",
+          "status": "AVAILABLE",
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "8186592e-a77e-4c23-b8e2-507da5f749d1",
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_1_PHASE",
+              "max_voltage": 400,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "tariff_ids": [
+                "f9585c32-6227-4bcb-be97-d105af99ca6c"
+              ],
+              "last_updated": "2026-10-30T09:08:23Z"
+            }
+          ],
+          "physical_reference": "CH*SCH*E0000235",
+          "last_updated": "2026-10-30T09:08:23Z"
+        },
+        {
+          "uid": "8fc56cc4-a705-4592-83a8-db040148a59c",
+          "evse_id": "FR*073*EQAZD546774SCH",
+          "status": "AVAILABLE",
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "8fc56cc4-a705-4592-83a8-db040148a59c",
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_1_PHASE",
+              "max_voltage": 400,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "tariff_ids": [
+                "f9585c32-6227-4bcb-be97-d105af99ca6c"
+              ],
+              "last_updated": "2026-10-30T09:08:23Z"
+            }
+          ],
+          "physical_reference": "CH*SCH*E0000236",
+          "last_updated": "2026-10-30T09:08:23Z"
+        }
+      ],
+      "operator": {
+        "name": "EKZ",
+        "logo": {
+          "url": "https://access.saascharge.com/wp-content/uploads/2025/12/ekz_logo_rgb_original.png",
+          "category": "OPERATOR",
+          "type": "png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "time_zone": "Europe/Paris",
+      "opening_times": {
+        "twentyfourseven": true
+      },
+      "last_updated": "2026-11-10T09:23:59Z"
     },
     {
-      "type": "Feature",
-      "id": "CH*CCC*E50084",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          6.297621,
-          46.446593
-        ]
+      "country_code": "CH",
+      "party_id": "360",
+      "id": "42969",
+      "publish": true,
+      "name": "JOYA Coop Neuchâtel, La Maladière",
+      "address": "Rue de la Pierre-à-Mazel 10 2000 Neuchâtel CH",
+      "city": "Neuchâtel",
+      "postal_code": "2000",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "46.996159",
+        "longitude": "6.946040"
       },
-      "properties": {
-        "location_id": "CH*CCC*E50084",
-        "Availability": "Available",
-        "symbology": "Available_False",
-        "description": "<div class=\"evse-data\">\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CCS\n                \n                <br />\n                \n                \n                224.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CHAdeMO\n                \n                <br />\n                \n                \n                100.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CCS\n                \n                <br />\n                \n                \n                150.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CHAdeMO\n                \n                <br />\n                \n                \n                100.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-available\">\n        <tr>\n            <th>Verfügbar</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                Steckdose Typ 2\n                \n                <br />\n                \n                \n                22.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-available\">\n        <tr>\n            <th>Verfügbar</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CCS\n                \n                <br />\n                \n                \n                225.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-available\">\n        <tr>\n            <th>Verfügbar</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CCS\n                \n                <br />\n                \n                \n                225.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-available\">\n        <tr>\n            <th>Verfügbar</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CHAdeMO\n                \n                <br />\n                \n                \n                75.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-available\">\n        <tr>\n            <th>Verfügbar</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CCS\n                \n                <br />\n                \n                \n                225.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-available\">\n        <tr>\n            <th>Verfügbar</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CCS\n                \n                <br />\n                \n                \n                225.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n</div>\n\n<div class=\"station-data\">\n    <table>\n        <tbody>\n            <tr>\n                <td class=\"cell-left\">Ladenetzwerk</td>\n                <td><a href=\"https://www.move.ch\" target=\"_blank\">Move</a></td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">Standort</td>\n                <td>La Côte/A1 nord , 1183 Bursins</td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">Authentifizierung</td>\n                <td>App, QR-Code, Smartphone, Direktzahlung, NFC RFID Classic, NFC RFID DESFire</td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">\n                    <a href=\"https://opendata.swiss/de/dataset/ladepreiskarte-swiss-emobility/resource/0e645dcd-d792-4e0e-b06e-d2c719606a09\"\n                        target=\"_blank\">Preis</a>\n                </td>\n                <td>\n                    \n                    0.73 CHF/kWh\n                    \n                </td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">Zugang</td>\n                <td>Öffentlich zugänglich, kostenpflichtig</td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">Fehlerhafte Angaben?</td>\n                <td><a href=\"https://www.uvek-gis.admin.ch/BFE/diemo/feedback/?stationids=CH*CCC*E50084,CH*CCC*E50085,CH*CCC*E50086,CH*CCC*E50087,CH*CCI*E21989,CH*CCI*E21681,CH*CCI*E21680,CH*CCI*E21683,CH*CCI*E21682,CH*CCI*E21684\" target=\"_blank\">Rückmeldung senden</a></td>\n            </tr>\n        </tbody>\n    </table>\n</div>"
-      }
+      "related_locations": [],
+      "evses": [
+        {
+          "uid": "142223",
+          "evse_id": "CH*360*E254594",
+          "status": "AVAILABLE",
+          "status_schedule": [],
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "CONTACTLESS_CARD_SUPPORT",
+            "DEBIT_CARD_PAYABLE"
+          ],
+          "connectors": [
+            {
+              "id": "145111",
+              "standard": "IEC_62196_T2_COMBO",
+              "format": "CABLE",
+              "power_type": "DC",
+              "max_voltage": 230,
+              "max_amperage": 73,
+              "max_electric_power": 50000,
+              "tariff_ids": [
+                "6962"
+              ],
+              "last_updated": "2026-11-01T15:01:02Z"
+            }
+          ],
+          "floor_level": "JOYA",
+          "coordinates": {
+            "latitude": "46.996159",
+            "longitude": "6.946040"
+          },
+          "physical_reference": "254594",
+          "directions": [],
+          "images": [],
+          "last_updated": "2026-11-01T15:01:04Z"
+        },
+        {
+          "uid": "142227",
+          "evse_id": "CH*360*E254595",
+          "status": "AVAILABLE",
+          "status_schedule": [],
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "CONTACTLESS_CARD_SUPPORT",
+            "DEBIT_CARD_PAYABLE"
+          ],
+          "connectors": [
+            {
+              "id": "145110",
+              "standard": "IEC_62196_T2_COMBO",
+              "format": "CABLE",
+              "power_type": "DC",
+              "max_voltage": 230,
+              "max_amperage": 73,
+              "max_electric_power": 50000,
+              "tariff_ids": [
+                "6962"
+              ],
+              "last_updated": "2026-11-01T19:21:07Z"
+            }
+          ],
+          "floor_level": "JOYA",
+          "coordinates": {
+            "latitude": "46.996159",
+            "longitude": "6.946040"
+          },
+          "physical_reference": "254595",
+          "directions": [],
+          "images": [],
+          "last_updated": "2026-11-01T19:21:07Z"
+        },
+        {
+          "uid": "142235",
+          "evse_id": "CH*360*E254606",
+          "status": "AVAILABLE",
+          "status_schedule": [],
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "CONTACTLESS_CARD_SUPPORT",
+            "DEBIT_CARD_PAYABLE"
+          ],
+          "connectors": [
+            {
+              "id": "145118",
+              "standard": "IEC_62196_T2_COMBO",
+              "format": "CABLE",
+              "power_type": "DC",
+              "max_voltage": 230,
+              "max_amperage": 73,
+              "max_electric_power": 50000,
+              "tariff_ids": [
+                "6962"
+              ],
+              "last_updated": "2026-11-01T12:54:07Z"
+            }
+          ],
+          "floor_level": "JOYA",
+          "coordinates": {
+            "latitude": "46.996159",
+            "longitude": "6.946040"
+          },
+          "physical_reference": "254606",
+          "directions": [],
+          "images": [],
+          "last_updated": "2026-11-01T12:54:07Z"
+        }
+      ],
+      "directions": [
+        {
+          "language": "de",
+          "text": "Rue de la Pierre-à-Mazel 10 2000 Neuchâtel CH"
+        },
+        {
+          "language": "en",
+          "text": "Rue de la Pierre-à-Mazel 10 2000 Neuchâtel CH"
+        },
+        {
+          "language": "fr",
+          "text": "Rue de la Pierre-à-Mazel 10 2000 Neuchâtel CH"
+        }
+      ],
+      "operator": {
+        "name": "JOYA (swisscharge)"
+      },
+      "suboperator": {
+        "name": "JOYA (Energie 360)"
+      },
+      "owner": {
+        "name": "Energie 360 Grad AG"
+      },
+      "facilities": [],
+      "time_zone": "Europe/Zurich",
+      "opening_times": {
+        "twentyfourseven": true
+      },
+      "charging_when_closed": true,
+      "images": [],
+      "energy_mix": {
+        "is_green_energy": false
+      },
+      "last_updated": "2026-11-02T09:02:29Z"
     },
     {
-      "type": "Feature",
-      "id": "CH*CCI*E22057",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          7.40439,
-          46.243337
+      "country_code": "CH",
+      "party_id": "360",
+      "id": "43056",
+      "publish": true,
+      "name": "JOYA Coop Murten Löwenberg",
+      "address": "Löwenberg 54 3280 Murten CH",
+      "city": "Murten",
+      "postal_code": "3280",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "46.937286",
+        "longitude": "7.142343"
+      },
+      "related_locations": [],
+      "evses": [
+        {
+          "uid": "146040",
+          "evse_id": "CH*360*E281937",
+          "status": "AVAILABLE",
+          "status_schedule": [],
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "CONTACTLESS_CARD_SUPPORT",
+            "DEBIT_CARD_PAYABLE"
+          ],
+          "connectors": [
+            {
+              "id": "148927",
+              "standard": "IEC_62196_T2_COMBO",
+              "format": "CABLE",
+              "power_type": "DC",
+              "max_voltage": 230,
+              "max_amperage": 73,
+              "max_electric_power": 50000,
+              "tariff_ids": [
+                "6962"
+              ],
+              "last_updated": "2026-11-02T08:29:05Z"
+            }
+          ],
+          "floor_level": "JOYA",
+          "coordinates": {
+            "latitude": "46.937286",
+            "longitude": "7.142343"
+          },
+          "physical_reference": "281937",
+          "directions": [],
+          "images": [],
+          "last_updated": "2026-11-02T08:29:05Z"
+        },
+        {
+          "uid": "145756",
+          "evse_id": "CH*360*E280303",
+          "status": "AVAILABLE",
+          "status_schedule": [],
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "148634",
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "tariff_ids": [
+                "182674"
+              ],
+              "last_updated": "2026-11-02T06:08:08Z"
+            }
+          ],
+          "floor_level": "JOYA",
+          "coordinates": {
+            "latitude": "46.937286",
+            "longitude": "7.142343"
+          },
+          "physical_reference": "280303",
+          "directions": [],
+          "images": [],
+          "last_updated": "2026-11-02T06:08:07Z"
+        },
+        {
+          "uid": "146046",
+          "evse_id": "CH*360*E281934",
+          "status": "AVAILABLE",
+          "status_schedule": [],
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "CONTACTLESS_CARD_SUPPORT",
+            "DEBIT_CARD_PAYABLE"
+          ],
+          "connectors": [
+            {
+              "id": "148931",
+              "standard": "IEC_62196_T2_COMBO",
+              "format": "CABLE",
+              "power_type": "DC",
+              "max_voltage": 230,
+              "max_amperage": 73,
+              "max_electric_power": 50000,
+              "tariff_ids": [
+                "6962"
+              ],
+              "last_updated": "2026-11-02T08:22:15Z"
+            }
+          ],
+          "floor_level": "JOYA",
+          "coordinates": {
+            "latitude": "46.937286",
+            "longitude": "7.142343"
+          },
+          "physical_reference": "281934",
+          "directions": [],
+          "images": [],
+          "last_updated": "2026-11-02T08:22:15Z"
+        }
+      ],
+      "directions": [
+        {
+          "language": "de",
+          "text": "Löwenberg 54 3280 Murten CH"
+        },
+        {
+          "language": "en",
+          "text": "Löwenberg 54 3280 Murten CH"
+        },
+        {
+          "language": "fr",
+          "text": "Löwenberg 54 3280 Murten CH"
+        }
+      ],
+      "operator": {
+        "name": "JOYA (swisscharge)"
+      },
+      "suboperator": {
+        "name": "JOYA (Energie 360)"
+      },
+      "owner": {
+        "name": "Energie 360 Grad AG"
+      },
+      "facilities": [],
+      "time_zone": "Europe/Zurich",
+      "opening_times": {
+        "twentyfourseven": false,
+        "regular_hours": [
+          {
+            "weekday": 2,
+            "period_begin": "08:00",
+            "period_end": "19:00"
+          },
+          {
+            "weekday": 3,
+            "period_begin": "08:00",
+            "period_end": "19:00"
+          },
+          {
+            "weekday": 4,
+            "period_begin": "08:00",
+            "period_end": "19:00"
+          }
         ]
       },
-      "properties": {
-        "location_id": "CH*CCI*E22057",
-        "Availability": "Unknown",
-        "symbology": "Unknown_False",
-        "description": "<div class=\"evse-data\">\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CCS\n                \n                <br />\n                \n                \n                225.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CCS\n                \n                <br />\n                \n                \n                225.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CCS\n                \n                <br />\n                \n                \n                225.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CCS\n                \n                <br />\n                \n                \n                225.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CCS\n                \n                <br />\n                \n                \n                225.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CHAdeMO\n                \n                <br />\n                \n                \n                90.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n    <table class=\"evse-overview status-unknown\">\n        <tr>\n            <th>Verfügbarkeit unbekannt</th>\n        </tr>\n        \n        <tr>\n            <td>\n                \n                CCS\n                \n                <br />\n                \n                \n                225.0kW\n                \n                \n            </td>\n        </tr>\n        \n    </table>\n    \n</div>\n\n<div class=\"station-data\">\n    <table>\n        <tbody>\n            <tr>\n                <td class=\"cell-left\">Ladenetzwerk</td>\n                <td><a href=\"https://www.move.ch\" target=\"_blank\">Move</a></td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">Standort</td>\n                <td>Aire de repos La Biolaz / Uvrier , 1950 Sion</td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">Authentifizierung</td>\n                <td>App, QR-Code, Smartphone, Direktzahlung, NFC RFID Classic, NFC RFID DESFire</td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">\n                    <a href=\"https://opendata.swiss/de/dataset/ladepreiskarte-swiss-emobility/resource/0e645dcd-d792-4e0e-b06e-d2c719606a09\"\n                        target=\"_blank\">Preis</a>\n                </td>\n                <td>\n                    \n                    Bitte konsultieren Sie für eine Preisauskunft Ihren Anbieter\n                    \n                </td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">Zugang</td>\n                <td>Öffentlich zugänglich, kostenpflichtig</td>\n            </tr>\n            <tr>\n                <td class=\"cell-left\">Fehlerhafte Angaben?</td>\n                <td><a href=\"https://www.uvek-gis.admin.ch/BFE/diemo/feedback/?stationids=CH*CCI*E22057,CH*CCI*E22056,CH*CCI*E22054,CH*CCI*E22055,CH*CCI*E22051,CH*CCI*E22052,CH*CCI*E22053\" target=\"_blank\">Rückmeldung senden</a></td>\n            </tr>\n        </tbody>\n    </table>\n</div>"
-      }
+      "charging_when_closed": true,
+      "images": [],
+      "energy_mix": {
+        "is_green_energy": false
+      },
+      "last_updated": "2026-11-02T08:29:04Z"
     }
-  ]
+  ],
+  "status_code": 1000,
+  "status_message": "Success",
+  "timestamp": "2026-12-21T08:13:50.366Z"
 }
