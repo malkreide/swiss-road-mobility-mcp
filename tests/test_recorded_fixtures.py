@@ -258,6 +258,32 @@ async def test_jedes_werkzeug_liest_seine_aufgezeichnete_antwort(quelle, name):
     assert quelle, f"{name} hat gar keine Anfrage abgeschickt"
 
 
+async def test_die_ladestationen_lesen_die_aufgezeichnete_ocpi_form(quelle):
+    """Die Suche um Bern trifft keinen der drei behaltenen Standorte — sie
+    laeuft an der Antwortform vorbei. Gesucht wird hier deshalb am ersten
+    aufgezeichneten Standort: so geht die echte OCPI-Form durch Ladepunkte,
+    Stecker und Leistung und nicht nur durch die Distanzrechnung.
+    """
+    from swiss_road_mobility_mcp import ev_charging
+
+    seite_1 = schluesselverzeichnis()[f"{ev_charging.LOCATIONS_URL}?limit={ev_charging.LOCATIONS_LIMIT}"]
+    loc = fixture_json(seite_1)["data"][0]
+    eingabe = server.FindChargerInput(
+        latitude=float(loc["coordinates"]["latitude"]),
+        longitude=float(loc["coordinates"]["longitude"]),
+        radius_km=0.5,
+        include_details=True,
+    )
+    ergebnis = await server.road_find_charger(eingabe, _StillerKontext())
+    assert not ergebnis.get("error"), ergebnis.get("error")
+    kennung = f"{loc['country_code']}/{loc['party_id']}/{loc['id']}"
+    station = next((s for s in ergebnis["stations"] if s["id"] == kennung), None)
+    assert station, f"{kennung} fehlt: {ergebnis['stations']}"
+    assert station["total_points"] >= 1
+    assert station["plugs"], station
+    assert station["status"] in ev_charging.STATUS_MAP
+
+
 async def test_die_geokodierung_geht_an_die_andere_nahtstelle(quelle):
     """`geo_admin` baut sich seinen Client selbst, statt den gepoolten zu nehmen.
 

@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "country_code": "CH",
+      "party_id": "SUI",
+      "location_id": "44883",
+      "evse_uid": "145374",
+      "status": "REMOVED",
+      "last_updated": "2026-11-05T12:23:03Z"
+    },
+    {
+      "country_code": "CH",
+      "party_id": "SUI",
+      "location_id": "44883",
+      "evse_uid": "145378",
+      "status": "REMOVED",
+      "last_updated": "2026-11-05T12:23:09Z"
+    },
+    {
+      "country_code": "CH",
+      "party_id": "SUI",
+      "location_id": "45249",
+      "evse_uid": "141957",
+      "status": "UNKNOWN",
+      "last_updated": "2026-11-06T06:49:36Z"
+    }
+  ],
+  "status_code": 1000,
+  "status_message": "Success",
+  "timestamp": "2026-12-21T08:20:31.080Z"
+}

@@ -43,7 +43,8 @@ logger = logging.getLogger("swiss-road-mobility-mcp")
 ALLOWED_HOSTS: frozenset[str] = frozenset(
     {
         "api.sharedmobility.ch",  # shared mobility (BFE)
-        "data.geo.admin.ch",  # EV charging GeoJSON/status (swisstopo)
+        "data.geo.admin.ch",  # swisstopo data downloads (EV-Ladedaten bis 18.12.2026)
+        "api.emobility-prod.prometheon.bfe.admin.ch",  # EV charging, ich-tanke-strom.ch OCPI (BFE)
         "api3.geo.admin.ch",  # geocoding / road classification
         "data.sbb.ch",  # SBB Park & Rail open data
         "transport.opendata.ch",  # public-transport journey planner

@@ -9,14 +9,25 @@ import respx
 from swiss_road_mobility_mcp import ev_charging
 from swiss_road_mobility_mcp.api_infrastructure import MobilityHTTPClient
 
-_GEO = {"features": [{"id": "st1", "geometry": {"coordinates": [8.54, 47.37]}, "properties": {}}]}
-_STATUS = {"EVSEStatuses": [{"EVSEStatusRecord": [{"EvseID": "st1", "EVSEStatus": "Available"}]}]}
+_LOCATIONS = {
+    "status_code": 1000,
+    "data": [
+        {
+            "country_code": "CH",
+            "party_id": "TST",
+            "id": "st1",
+            "name": "Station 1",
+            "coordinates": {"latitude": "47.37", "longitude": "8.54"},
+            "evses": [{"uid": "1", "evse_id": "CH*TST*E1", "status": "AVAILABLE", "connectors": []}],
+        }
+    ],
+}
+_STATUS = {"status_code": 1000, "data": []}
 
 
 async def _run(on_progress, *, include_details):
-    respx.get(ev_charging.GEOJSON_URL).respond(200, json=_GEO)
+    respx.get(ev_charging.LOCATIONS_URL).respond(200, json=_LOCATIONS)
     respx.get(ev_charging.STATUS_URL).respond(200, json=_STATUS)
-    respx.get(ev_charging.EVSEDATA_URL).respond(200, json={"EVSEData": []})
     client = MobilityHTTPClient()
     try:
         return await ev_charging.find_nearby_chargers(

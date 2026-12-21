@@ -109,6 +109,22 @@ class TestInfraHTTP:
         assert route.call_count == 2
 
     @respx.mock
+    async def test_get_json_page_nennt_die_naechste_seite_auch_aus_dem_cache(self, client):
+        """Ein Cache-Treffer ohne Fortsetzung liesse die Liste still nach Seite 1 enden."""
+        route = respx.get("https://data.geo.admin.ch/data").respond(
+            200, json=[1], headers={"Link": '<https://data.geo.admin.ch/data?offset=1>; rel="next"'}
+        )
+        for _ in range(2):
+            daten, naechste = await client.get_json_page("https://data.geo.admin.ch/data", cache_prefix="t")
+            assert (daten, naechste) == ([1], "https://data.geo.admin.ch/data?offset=1")
+        assert route.call_count == 1
+
+    @respx.mock
+    async def test_get_json_page_ohne_link_kopf_ist_die_letzte_seite(self, client):
+        respx.get("https://data.geo.admin.ch/data").respond(200, json=[1])
+        assert await client.get_json_page("https://data.geo.admin.ch/data") == ([1], None)
+
+    @respx.mock
     async def test_get_json_ohne_cache_empty_cached_eine_gefuellte_antwort(self, client):
         """Gegenprobe: Ausgelassen wird nur die leere Antwort, nicht jede."""
         route = respx.get("https://data.geo.admin.ch/data").respond(200, json=[1])
@@ -649,55 +665,243 @@ class TestReisezeit:
 # ===========================================================================
 
 
+def _ocpi(daten, status_code=1000):
+    return {"data": daten, "status_code": status_code, "status_message": "Success", "timestamp": "2026-12-21T08:00:00Z"}
+
+
+def _evse(uid, status="AVAILABLE", kw=22000, norm="IEC_62196_T2"):
+    return {
+        "uid": uid,
+        "evse_id": f"CH*TST*E{uid}",
+        "status": status,
+        "connectors": [
+            {"id": "1", "standard": norm, "format": "SOCKET", "power_type": "AC_3_PHASE", "max_electric_power": kw}
+        ],
+    }
+
+
+def _standort(lid, lat, lon, evses):
+    return {
+        "country_code": "CH",
+        "party_id": "TST",
+        "id": lid,
+        "publish": True,
+        "name": f"Station {lid}",
+        "address": "Bahnhofplatz 1",
+        "postal_code": "8001",
+        "city": "Zürich",
+        "coordinates": {"latitude": str(lat), "longitude": str(lon)},
+        "operator": {"name": "Test AG"},
+        "opening_times": {"twentyfourseven": True},
+        "evses": evses,
+    }
+
+
+def _status(lid, uid, status, wann="2026-12-21T07:00:00Z"):
+    return {
+        "country_code": "CH",
+        "party_id": "TST",
+        "location_id": lid,
+        "evse_uid": uid,
+        "status": status,
+        "last_updated": wann,
+    }
+
+
 class TestEvCharging:
     @respx.mock
     async def test_find_nearby_chargers_distance_and_status(self, client):
-        respx.get(ev_charging.GEOJSON_URL).respond(
+        respx.get(ev_charging.LOCATIONS_URL).respond(
             200,
-            json={
-                "features": [
-                    {"id": "st-near", "geometry": {"coordinates": [8.5417, 47.3769]}, "properties": {}},
-                    {"id": "st-far", "geometry": {"coordinates": [6.1432, 46.2044]}, "properties": {}},  # Genf
+            json=_ocpi(
+                [
+                    _standort("near", 47.3769, 8.5417, [_evse("1", status="OUTOFORDER")]),
+                    _standort("far", 46.2044, 6.1432, [_evse("2")]),  # Genf
                 ]
-            },
+            ),
         )
-        respx.get(ev_charging.STATUS_URL).respond(
-            200, json={"EVSEStatuses": [{"EVSEStatusRecord": [{"EvseID": "st-near", "EVSEStatus": "Available"}]}]}
-        )
+        respx.get(ev_charging.STATUS_URL).respond(200, json=_ocpi([_status("near", "1", "AVAILABLE")]))
         result = await ev_charging.find_nearby_chargers(
             client, longitude=8.5417, latitude=47.3769, radius_km=2.0, include_details=False
         )
         ids = [s["id"] for s in result["stations"]]
-        assert "st-near" in ids and "st-far" not in ids
-        near = next(s for s in result["stations"] if s["id"] == "st-near")
+        assert ids == ["CH/TST/near"]
+        assert "warning" not in result
+        # Der Echtzeit-Status gilt, nicht der Anfangsstand im Standort.
+        near = result["stations"][0]
         assert near["status"] == "Available"
+        assert (near["available_points"], near["total_points"]) == (1, 1)
+
+    @respx.mock
+    async def test_der_standort_status_gilt_nur_ohne_echtzeit_eintrag(self, client):
+        """Ein Ladepunkt ohne Statuseintrag behaelt den Stand der Stammdaten — ausgewiesen."""
+        respx.get(ev_charging.LOCATIONS_URL).respond(
+            200,
+            json=_ocpi([_standort("a", 47.37, 8.54, [_evse("1", status="CHARGING"), _evse("2", status="CHARGING")])]),
+        )
+        respx.get(ev_charging.STATUS_URL).respond(200, json=_ocpi([_status("a", "1", "AVAILABLE")]))
+        result = await ev_charging.find_nearby_chargers(client, longitude=8.54, latitude=47.37, include_details=True)
+        punkte = {p["evse_id"]: p for p in result["stations"][0]["charging_points"]}
+        assert punkte["CH*TST*E1"]["status"] == "Available" and punkte["CH*TST*E1"]["status_live"] is True
+        assert punkte["CH*TST*E2"]["status"] == "Occupied" and punkte["CH*TST*E2"]["status_live"] is False
+
+    @respx.mock
+    async def test_details_kommen_aus_den_standortdaten(self, client):
+        respx.get(ev_charging.LOCATIONS_URL).respond(
+            200,
+            json=_ocpi(
+                [
+                    _standort(
+                        "a",
+                        47.37,
+                        8.54,
+                        [_evse("1", kw=150000, norm="IEC_62196_T2_COMBO"), _evse("2", kw=22000)],
+                    )
+                ]
+            ),
+        )
+        respx.get(ev_charging.STATUS_URL).respond(200, json=_ocpi([]))
+        result = await ev_charging.find_nearby_chargers(client, longitude=8.54, latitude=47.37, include_details=True)
+        station = result["stations"][0]
+        assert station["operator"] == "Test AG"
+        assert station["address"] == "Bahnhofplatz 1, 8001 Zürich"
+        assert station["plugs"] == ["CCS (Combo 2) (Steckdose)", "Typ 2 (Steckdose)"]
+        assert station["charging_power"] == ["150 kW (AC)", "22 kW (AC)"]
+        assert station["is_open_24h"] is True
+
+    @respx.mock
+    async def test_abgebaute_ladepunkte_zaehlen_nicht(self, client):
+        respx.get(ev_charging.LOCATIONS_URL).respond(
+            200,
+            json=_ocpi(
+                [
+                    _standort("a", 47.37, 8.54, [_evse("1"), _evse("2", status="REMOVED")]),
+                    _standort("weg", 47.37, 8.54, [_evse("3", status="REMOVED")]),
+                ]
+            ),
+        )
+        respx.get(ev_charging.STATUS_URL).respond(200, json=_ocpi([_status("a", "1", "AVAILABLE")]))
+        result = await ev_charging.find_nearby_chargers(client, longitude=8.54, latitude=47.37, include_details=False)
+        assert [s["id"] for s in result["stations"]] == ["CH/TST/a"]
+        assert result["stations"][0]["total_points"] == 1
+        gesamt = await ev_charging.get_charger_status(client)
+        assert gesamt["total_charging_points"] == 1
+
+    @respx.mock
+    async def test_die_standorte_folgen_dem_link_kopf(self, client):
+        """Weitergeblaettert wird, solange die Quelle eine naechste Seite nennt."""
+        zweite = f"{ev_charging.LOCATIONS_URL}?offset=1000&limit=1000"
+        route = respx.get(ev_charging.LOCATIONS_URL).mock(
+            side_effect=[
+                httpx.Response(
+                    200,
+                    json=_ocpi([_standort("a", 47.37, 8.54, [_evse("1")])]),
+                    headers={"Link": f'<{zweite}>; rel="next"'},
+                ),
+                # Kuerzer als `limit`, und trotzdem nicht die letzte Seite:
+                # entscheidend ist der Kopf, nicht die Laenge.
+                httpx.Response(
+                    200,
+                    json=_ocpi([_standort("b", 47.37, 8.54, [_evse("2")])]),
+                    headers={"Link": f'<{ev_charging.LOCATIONS_URL}?offset=2000&limit=1000>; rel="next"'},
+                ),
+                httpx.Response(200, json=_ocpi([_standort("c", 47.37, 8.54, [_evse("3")])])),
+            ]
+        )
+        respx.get(ev_charging.STATUS_URL).respond(200, json=_ocpi([]))
+        result = await ev_charging.find_nearby_chargers(client, longitude=8.54, latitude=47.37, include_details=False)
+        assert sorted(s["id"] for s in result["stations"]) == ["CH/TST/a", "CH/TST/b", "CH/TST/c"]
+        assert route.call_count == 3
+        assert str(route.calls[1].request.url) == zweite
+
+    @respx.mock
+    async def test_der_status_wird_ab_dem_letzten_eintrag_weitergefragt(self, client, monkeypatch):
+        """Volle Seite → ab ihrem letzten Zeitpunkt weiter; Doppelte zaehlen einmal."""
+        monkeypatch.setattr(ev_charging, "STATUS_LIMIT", 2)
+        respx.get(ev_charging.LOCATIONS_URL).respond(
+            200, json=_ocpi([_standort("a", 47.37, 8.54, [_evse("1"), _evse("2"), _evse("3")])])
+        )
+        weiter = respx.get(ev_charging.STATUS_URL, params={"date_from": "2026-12-21T07:02:00Z"}).respond(
+            200, json=_ocpi([_status("a", "2", "AVAILABLE", "2026-12-21T07:02:00Z"), _status("a", "3", "CHARGING")])
+        )
+        respx.get(ev_charging.STATUS_URL, params={"date_from": ev_charging.STATUS_SEIT}).respond(
+            200,
+            json=_ocpi(
+                [
+                    _status("a", "1", "AVAILABLE", "2026-12-21T07:01:00Z"),
+                    _status("a", "2", "CHARGING", "2026-12-21T07:02:00Z"),
+                ]
+            ),
+        )
+        gesamt = await ev_charging.get_charger_status(client)
+        assert weiter.called
+        assert gesamt["total_charging_points"] == 3
+        assert gesamt["points_with_live_status"] == 3
+        assert gesamt["status_distribution"] == {"🟢 Frei": 2, "🔴 Besetzt": 1}
 
     @respx.mock
     async def test_get_charger_status_overall_statistics(self, client):
+        respx.get(ev_charging.LOCATIONS_URL).respond(
+            200, json=_ocpi([_standort("a", 47.37, 8.54, [_evse("1"), _evse("2"), _evse("3")])])
+        )
         respx.get(ev_charging.STATUS_URL).respond(
             200,
-            json={
-                "EVSEStatuses": [
-                    {
-                        "EVSEStatusRecord": [
-                            {"EvseID": "a", "EVSEStatus": "Available"},
-                            {"EvseID": "b", "EVSEStatus": "Occupied"},
-                            {"EvseID": "c", "EVSEStatus": "Available"},
-                        ]
-                    }
-                ]
-            },
+            json=_ocpi([_status("a", "1", "AVAILABLE"), _status("a", "2", "CHARGING"), _status("a", "3", "AVAILABLE")]),
         )
         result = await ev_charging.get_charger_status(client, station_ids=None)
         assert result["total_charging_points"] == 3
+        assert result["points_with_live_status"] == 3
         assert sum(result["status_distribution"].values()) == 3
 
     @respx.mock
+    async def test_get_charger_status_nach_standort_und_ladepunkt(self, client):
+        respx.get(ev_charging.LOCATIONS_URL).respond(
+            200, json=_ocpi([_standort("a", 47.37, 8.54, [_evse("1"), _evse("2")])])
+        )
+        respx.get(ev_charging.STATUS_URL).respond(
+            200, json=_ocpi([_status("a", "1", "CHARGING"), _status("a", "2", "AVAILABLE")])
+        )
+        result = await ev_charging.get_charger_status(client, station_ids=["CH/TST/a", "CH*TST*E1", "gibts-nicht"])
+        stationen = result["stations"]
+        assert stationen["CH/TST/a"]["status"] == "Available"
+        assert (stationen["CH/TST/a"]["available_points"], stationen["CH/TST/a"]["total_points"]) == (1, 2)
+        assert stationen["CH*TST*E1"]["status"] == "Occupied"
+        assert stationen["gibts-nicht"]["status"] == "Not found"
+
+    @respx.mock
     async def test_load_stations_empty_raises(self, client):
-        respx.get(ev_charging.GEOJSON_URL).respond(200, json={"features": []})
-        respx.get(ev_charging.STATUS_URL).respond(200, json={"EVSEStatuses": []})
-        with pytest.raises(APIError):
+        """Leer ist bei dieser Quelle keine Auskunft — der Zustand vom 18.12.2026."""
+        respx.get(ev_charging.LOCATIONS_URL).respond(200, json=_ocpi([]))
+        respx.get(ev_charging.STATUS_URL).respond(200, json=_ocpi([]))
+        with pytest.raises(APIError, match="Störung"):
             await ev_charging.find_nearby_chargers(client, longitude=8.54, latitude=47.37, include_details=False)
+
+    @respx.mock
+    async def test_ein_ocpi_fehlercode_ist_eine_absage(self, client):
+        """HTTP 200 mit `status_code` 2001 ist kein Erfolg — die Begruendung kommt mit."""
+        respx.get(ev_charging.LOCATIONS_URL).respond(
+            200, json={"data": None, "status_code": 2001, "status_message": "limit must be between 1 and 1000"}
+        )
+        with pytest.raises(APIError, match="2001.*limit must be"):
+            await ev_charging.find_nearby_chargers(client, longitude=8.54, latitude=47.37, include_details=False)
+
+    @respx.mock
+    async def test_ohne_echtzeit_status_steht_eine_warnung_da(self, client, monkeypatch):
+        """Die Statusabfrage faellt aus: Standorte bleiben, aber mit Hinweis statt still."""
+
+        async def _kein_schlaf(sekunden: float) -> None: ...
+
+        monkeypatch.setattr(api_infrastructure, "_sleep", _kein_schlaf)
+        respx.get(ev_charging.LOCATIONS_URL).respond(
+            200, json=_ocpi([_standort("a", 47.37, 8.54, [_evse("1", status="AVAILABLE")])])
+        )
+        respx.get(ev_charging.STATUS_URL).respond(503)
+        result = await ev_charging.find_nearby_chargers(client, longitude=8.54, latitude=47.37, include_details=False)
+        assert result["total_found"] == 1
+        assert "Stammdaten" in result["warning"]
+        gesamt = await ev_charging.get_charger_status(client)
+        assert gesamt["points_with_live_status"] == 0
+        assert "Stammdaten" in gesamt["warning"]
 
 
 # ===========================================================================
@@ -832,7 +1036,10 @@ class TestRateLimitTor:
         assert api_infrastructure._sleep is _nichts, "die Naht wurde gar nicht uebernommen"
         assert asyncio.sleep is vorher, "asyncio.sleep wurde prozessweit ersetzt"
 
-        quelle = inspect.getsource(MobilityHTTPClient.get_json)
+        # Das Tor sitzt in `_anfrage`, das `get_json` und `get_json_page` teilen.
+        assert "self._anfrage(" in inspect.getsource(MobilityHTTPClient.get_json)
+        assert "self._anfrage(" in inspect.getsource(MobilityHTTPClient.get_json_page)
+        quelle = inspect.getsource(MobilityHTTPClient._anfrage)
         assert "await _sleep(" in quelle, "das Tor wartet nicht mehr ueber den Alias"
         assert "asyncio.sleep" not in quelle, "zurueck auf der stdlib-Funktion"
 

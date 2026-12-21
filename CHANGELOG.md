@@ -16,6 +16,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Behoben
 
+- **E-Ladestationen ohne Echtzeit-Status und ohne Stammdaten seit dem
+  18.12.2026** (`road_find_charger`, `road_charger_status`, dazu der Ladeteil
+  von `road_mobility_snapshot`). Das BFE hat ich-tanke-strom.ch auf eine
+  OCPI-Schnittstelle umgestellt und die bisherigen OICP-Dateien auf
+  data.geo.admin.ch am 18.12.2026 um 06:19 UTC geleert (`{"EVSEStatuses": []}`,
+  `{"EVSEData": []}`, beide HTTP 200). Der Server meldete darauf jede Station
+  als «Status unbekannt», ohne Betreiber, Stecker und Leistung; «nur freie»
+  fand nichts, und die Gesamtstatistik zählte 0 Ladepunkte — alles ohne
+  Fehler. Nur einer von vier Live-Tests fiel auf. Jetzt liest der Server
+  Standorte, Ladepunkte und Stecker aus `GET /ocpi/locations` (seitenweise
+  über den `Link`-Kopf) und den Echtzeit-Status aus `GET /ocpi/status`
+  (https://github.com/SFOE/ichtankestrom_Documentation). Ein Standort gilt
+  als frei, sobald einer seiner Ladepunkte frei ist; `available_points` und
+  `total_points` nennen die Zahl. Fehlt der Echtzeit-Status, steht ein
+  `warning` in der Antwort statt eines still veralteten Status. Zwei
+  Live-Tests, die den Ausfall übersehen hatten, prüfen jetzt, dass Stecker
+  ankommen und dass in Bern eine Station frei ist; die Gesamtstatistik
+  zusätzlich, dass der Status aus der Echtzeit-Abfrage stammt.
+
+  **Ausgabe geändert:** Stations-IDs sind jetzt `Land/Betreiber/ID` (z. B.
+  `CH/SUI/46455`); `road_charger_status` nimmt diese oder EVSE-IDs
+  (`CH*SUI*E1951`). Neu sind `name`, `available_points`, `total_points`,
+  `charging_points` (mit Details), `total_locations` und
+  `points_with_live_status` (Gesamtstatistik) sowie die Status `Reserved`
+  und `Planned`. Weggefallen sind `accessibility` und `renewable_energy`,
+  die die OCPI-Daten nicht führen.
+
 - **Eine gestörte Quelle kam als «keine Treffer» heraus** (`road_find_sharing`,
   `road_search_sharing`, `road_sharing_providers`, dazu der Sharing-Teil von
   `road_mobility_snapshot` und `road_multimodal_plan`). Am 31.10. und 1.11.2026

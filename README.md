@@ -27,7 +27,7 @@
 | Source | Data | API | Auth |
 |--------|------|-----|------|
 | **sharedmobility.ch** | Bikes, e-scooters, cars (GBFS) | REST/JSON | None |
-| **ich-tanke-strom.ch** | EV charging stations | GeoJSON | None |
+| **ich-tanke-strom.ch** | EV charging stations | REST/JSON (OCPI) | None |
 | **opentransportdata.swiss** | Traffic events, counting stations | DATEX II / SOAP+XML | Free key |
 | **data.sbb.ch** | Park & Rail facilities | REST/JSON (Opendatasoft) | None |
 | **transport.opendata.ch** | Public transport connections | REST/JSON | None |
@@ -269,7 +269,7 @@ swiss_road_mobility_mcp/
 | Source | Protocol | Coverage | Auth |
 |--------|----------|----------|------|
 | sharedmobility.ch | REST/JSON (GBFS) | All CH sharing providers | None |
-| ich-tanke-strom.ch | GeoJSON | All public EV chargers | None |
+| ich-tanke-strom.ch | REST/JSON (OCPI) | All public EV chargers | None |
 | opentransportdata.swiss | DATEX II / SOAP+XML | ASTRA traffic data | Free key |
 | data.sbb.ch | REST/JSON (Opendatasoft) | SBB Park & Rail | None |
 | transport.opendata.ch | REST/JSON | Public transport schedules | None |

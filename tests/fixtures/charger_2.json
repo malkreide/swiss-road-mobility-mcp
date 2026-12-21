@@ -1,58 +1,300 @@
 {
-  "EVSEStatuses": [
+  "data": [
     {
-      "EVSEStatusRecord": [
+      "country_code": "CH",
+      "party_id": "SUI",
+      "id": "46414",
+      "publish": true,
+      "name": "Raiffeisenbank Balsthal-Laupersdorf",
+      "address": "Goldgasse 16",
+      "city": "Balsthal",
+      "postal_code": "4510",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "47.317211",
+        "longitude": "7.696411"
+      },
+      "related_locations": [],
+      "evses": [
         {
-          "EvseID": "CH*CCI*E22078",
-          "EVSEStatus": "Unknown"
-        },
-        {
-          "EvseID": "CH*CCI*E22076",
-          "EVSEStatus": "Unknown"
-        },
-        {
-          "EvseID": "CH*CCI*E22079",
-          "EVSEStatus": "Unknown"
+          "uid": "145437",
+          "evse_id": "CH*SUI*E279375",
+          "status": "CHARGING",
+          "status_schedule": [],
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "148317",
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "tariff_ids": [
+                "7685"
+              ],
+              "last_updated": "2026-11-02T15:28:26Z"
+            }
+          ],
+          "floor_level": "Raif",
+          "coordinates": {
+            "latitude": "47.317211",
+            "longitude": "7.696411"
+          },
+          "physical_reference": "279375",
+          "directions": [],
+          "images": [],
+          "last_updated": "2026-11-02T15:28:26Z"
         }
       ],
-      "OperatorID": "CH*CCC",
-      "OperatorName": "Move"
+      "directions": [],
+      "operator": {
+        "name": "JOYA (swisscharge)"
+      },
+      "suboperator": {
+        "name": "JOYA (swisscharge)"
+      },
+      "owner": {
+        "name": "Raiffeisenbank Balsthal-Laupersdorf"
+      },
+      "facilities": [
+        "SUPERMARKET"
+      ],
+      "time_zone": "Europe/Zurich",
+      "opening_times": {
+        "twentyfourseven": true
+      },
+      "charging_when_closed": true,
+      "images": [],
+      "energy_mix": {
+        "is_green_energy": false
+      },
+      "last_updated": "2026-11-02T15:28:28Z"
     },
     {
-      "EVSEStatusRecord": [
+      "country_code": "CH",
+      "party_id": "SUI",
+      "id": "46422",
+      "publish": true,
+      "name": "Genedis - Saxon - Parking de la gare",
+      "address": "Quai de la gare 2",
+      "city": "Saxon",
+      "postal_code": "1907",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "46.150196",
+        "longitude": "7.175015"
+      },
+      "related_locations": [],
+      "evses": [
         {
-          "EvseID": "CH*ECUEGHPTGPB839WG4J9C5Q3YLV5783",
-          "EVSEStatus": "Available"
+          "uid": "145793",
+          "evse_id": "CH*SUI*E280393",
+          "status": "AVAILABLE",
+          "status_schedule": [],
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "148674",
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "tariff_ids": [
+                "6322"
+              ],
+              "last_updated": "2026-11-02T10:39:36Z"
+            }
+          ],
+          "floor_level": "Gene",
+          "coordinates": {
+            "latitude": "46.150196",
+            "longitude": "7.175015"
+          },
+          "physical_reference": "280393",
+          "directions": [],
+          "images": [],
+          "last_updated": "2026-11-02T10:39:36Z"
         },
         {
-          "EvseID": "CH*ECUEFCSWWWG9BSDPXWT337E9TUUPZS",
-          "EVSEStatus": "Available"
-        },
-        {
-          "EvseID": "CH*ECUEALVZL89BFEPYQ8GS54HMYV5JVX",
-          "EVSEStatus": "Occupied"
+          "uid": "145795",
+          "evse_id": "CH*SUI*E280396",
+          "status": "AVAILABLE",
+          "status_schedule": [],
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "148677",
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "tariff_ids": [
+                "6322"
+              ],
+              "last_updated": "2026-10-29T10:12:53Z"
+            }
+          ],
+          "floor_level": "Gene",
+          "coordinates": {
+            "latitude": "46.150196",
+            "longitude": "7.175015"
+          },
+          "physical_reference": "280396",
+          "directions": [],
+          "images": [],
+          "last_updated": "2026-10-29T10:12:53Z"
         }
       ],
-      "OperatorID": "CH*ECU",
-      "OperatorName": "eCarUp"
+      "directions": [],
+      "operator": {
+        "name": "JOYA (swisscharge)"
+      },
+      "suboperator": {
+        "name": "Inera SA"
+      },
+      "owner": {
+        "name": "Genedis SA"
+      },
+      "facilities": [
+        "CAFE"
+      ],
+      "time_zone": "Europe/Zurich",
+      "opening_times": {
+        "twentyfourseven": true
+      },
+      "charging_when_closed": true,
+      "images": [],
+      "energy_mix": {
+        "is_green_energy": false
+      },
+      "last_updated": "2026-11-02T10:39:38Z"
     },
     {
-      "EVSEStatusRecord": [
+      "country_code": "CH",
+      "party_id": "SUI",
+      "id": "46423",
+      "publish": true,
+      "name": "Genedis - Nendaz - Parking Pétéré",
+      "address": "Route de Nendaz 321",
+      "city": "Basse-Nendaz",
+      "postal_code": "1996",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "46.188038",
+        "longitude": "7.313137"
+      },
+      "related_locations": [],
+      "evses": [
         {
-          "EvseID": "CHFASE4150401",
-          "EVSEStatus": "Available"
+          "uid": "145765",
+          "evse_id": "CH*SUI*E280325",
+          "status": "AVAILABLE",
+          "status_schedule": [],
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "148644",
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "tariff_ids": [
+                "6322"
+              ],
+              "last_updated": "2026-11-02T03:33:58Z"
+            }
+          ],
+          "floor_level": "Gene",
+          "coordinates": {
+            "latitude": "46.188038",
+            "longitude": "7.313137"
+          },
+          "physical_reference": "280325",
+          "directions": [],
+          "images": [],
+          "last_updated": "2026-11-02T03:33:58Z"
         },
         {
-          "EvseID": "CHFASE4150402",
-          "EVSEStatus": "Available"
-        },
-        {
-          "EvseID": "CHFASE4150403",
-          "EVSEStatus": "Available"
+          "uid": "145767",
+          "evse_id": "CH*SUI*E280326",
+          "status": "AVAILABLE",
+          "status_schedule": [],
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "id": "148650",
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "tariff_ids": [
+                "6322"
+              ],
+              "last_updated": "2026-11-02T11:30:24Z"
+            }
+          ],
+          "floor_level": "Gene",
+          "coordinates": {
+            "latitude": "46.188038",
+            "longitude": "7.313137"
+          },
+          "physical_reference": "280326",
+          "directions": [],
+          "images": [],
+          "last_updated": "2026-11-02T11:30:24Z"
         }
       ],
-      "OperatorID": "CH*FASTNED",
-      "OperatorName": "Fastned"
+      "directions": [],
+      "operator": {
+        "name": "JOYA (swisscharge)"
+      },
+      "suboperator": {
+        "name": "Inera SA"
+      },
+      "owner": {
+        "name": "Genedis SA"
+      },
+      "facilities": [
+        "BUS_STOP"
+      ],
+      "time_zone": "Europe/Zurich",
+      "opening_times": {
+        "twentyfourseven": true
+      },
+      "charging_when_closed": true,
+      "images": [],
+      "energy_mix": {
+        "is_green_energy": false
+      },
+      "last_updated": "2026-11-02T11:30:26Z"
     }
-  ]
+  ],
+  "status_code": 1000,
+  "status_message": "Success",
+  "timestamp": "2026-12-21T08:13:51.559Z"
 }

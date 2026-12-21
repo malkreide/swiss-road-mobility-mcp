@@ -4,22 +4,34 @@ E-Ladestationen Client – Zugriff auf ich-tanke-strom.ch Daten.
 Stell dir das vor wie eine Tankstellenkarte für Elektroautos:
 Wo kann ich laden? Ist die Station frei? Welcher Stecker passt?
 
-Datenquelle: Bundesamt für Energie (BFE) via data.geo.admin.ch
-Format: GeoJSON + OICP-JSON (kein API-Key nötig!)
-Aktualisierung: Echtzeit (Verfügbarkeit), kontinuierlich (Stammdaten)
+Datenquelle: Bundesamt für Energie (BFE), ich-tanke-strom.ch,
+OCPI-Schnittstelle (öffentlich, kein API-Key nötig).
+Dokumentation: https://github.com/SFOE/ichtankestrom_Documentation
 
-Architektur-Entscheidung:
-Die Stammdaten (~8000 Stationen als GeoJSON, ~2 MB) werden einmal
-heruntergeladen und im Cache gehalten. Für die Umkreissuche filtern
-wir lokal mit der Haversine-Formel. Das ist schneller und schonender
-als bei jeder Anfrage den Bund-Server zu kontaktieren.
+Warum OCPI und nicht mehr data.geo.admin.ch: Bis Ende 2026 lagen Status und
+Stammdaten als OICP-Dateien unter `data.geo.admin.ch/.../status/...json` und
+`.../data/...json`. Das BFE hat auf eine OCPI-Schnittstelle umgestellt («gilt
+ab Dezember 2026») und die beiden Dateien am 18.12.2026 um 06:19 UTC geleert:
+seither `{"EVSEStatuses": []}` und `{"EVSEData": []}` mit HTTP 200. Der Server
+meldete darauf jede Station als «Status unbekannt», «nur freie» fand nichts,
+und die Gesamtstatistik zählte 0 Ladepunkte — alles ohne Fehler.
+
+Architektur:
+- Standorte samt Ladepunkten und Steckern: `GET /locations`, seitenweise
+  (Kopf `Link: rel="next"`), 30 Minuten im Cache. Die Umkreissuche filtert
+  lokal mit der Haversine-Formel.
+- Echtzeit-Status: `GET /status?date_from=…`, 2 Minuten im Cache. Der Status
+  in den Standorten ist nur der Anfangsstand und kann Wochen alt sein; er
+  gilt nur für Ladepunkte, zu denen die Statusabfrage nichts liefert, und
+  wird dann als solcher ausgewiesen.
 
 Metapher: Statt jedes Mal die Telefonzentrale anzurufen,
-haben wir ein Telefonbuch im Schrank.
+haben wir ein Telefonbuch im Schrank — und rufen nur für den Belegtstatus an.
 """
 
 import logging
 from collections.abc import Awaitable, Callable
+from typing import Any
 
 from .api_infrastructure import APIError, MobilityHTTPClient, haversine_km
 
@@ -35,207 +47,306 @@ async def _report(cb: ProgressCallback | None, done: float, total: float, messag
         await cb(done, total, message)
 
 
-# Endpunkte für ich-tanke-strom.ch Daten
-GEOJSON_URL = (
-    "https://data.geo.admin.ch/ch.bfe.ladestellen-elektromobilitaet/data/ch.bfe.ladestellen-elektromobilitaet_de.json"
-)
-STATUS_URL = (
-    "https://data.geo.admin.ch/ch.bfe.ladestellen-elektromobilitaet/status/ch.bfe.ladestellen-elektromobilitaet.json"
-)
-EVSEDATA_URL = (
-    "https://data.geo.admin.ch/ch.bfe.ladestellen-elektromobilitaet/data/ch.bfe.ladestellen-elektromobilitaet.json"
-)
+# OCPI-Schnittstelle von ich-tanke-strom.ch (BFE)
+OCPI_BASE = "https://api.emobility-prod.prometheon.bfe.admin.ch/ocpi"
+LOCATIONS_URL = f"{OCPI_BASE}/locations"
+STATUS_URL = f"{OCPI_BASE}/status"
 
-# Bekannte Stecker-Typen
-PLUG_TYPES = [
-    "CCS Combo 2 Plug (Cable Attached)",
-    "CHAdeMO",
-    "Type 2 Outlet",
-    "Type 2 Connector (Cable Attached)",
-    "Schuko (domestic)",
-]
+# Seitengrössen: die Höchstwerte der Schnittstelle (Standorte 1–1000,
+# Status 1–5000). Weniger hiesse nur mehr Anfragen für dieselben Daten.
+LOCATIONS_LIMIT = 1000
+STATUS_LIMIT = 5000
+
+# `date_from` ist bei der Statusabfrage Pflicht. Ein fester Anfang statt
+# «jetzt minus x»: gefragt ist der aktuelle Stand *aller* Ladepunkte, nicht die
+# Änderungen der letzten Minuten — und eine feste Adresse lässt sich
+# aufzeichnen und wieder abspielen.
+STATUS_SEIT = "2000-01-01T00:00:00Z"
+
+# Obergrenze gegen eine Endlosschleife, falls die Quelle immer weiter
+# verweist. Gemessen am 21.12.2026: 5 Seiten Standorte, 3 Seiten Status.
+MAX_SEITEN = 30
+
+# OCPI-Statuscode für Erfolg (im Antwortkörper, zusätzlich zu HTTP 200).
+OCPI_ERFOLG = 1000
+
+# OCPI-Status → die Werte, die dieses Werkzeug seit jeher ausgibt. Die Ausgabe
+# bleibt damit für Aufrufer stabil; neu sind nur «Reserved» und «Planned».
+OCPI_STATUS = {
+    "AVAILABLE": "Available",
+    "CHARGING": "Occupied",
+    "BLOCKED": "Occupied",  # zugeparkt, ohne zu laden — belegt ist belegt
+    "RESERVED": "Reserved",
+    "OUTOFORDER": "OutOfService",
+    "INOPERATIVE": "OutOfService",
+    "PLANNED": "Planned",
+    "UNKNOWN": "Unknown",
+}
+# Ein abgebauter Ladepunkt bleibt laut BFE zur Synchronisation in den Daten.
+# Er ist kein Ladepunkt mehr und wird nirgends mitgezählt.
+REMOVED = "REMOVED"
 
 # Status-Mapping
 STATUS_MAP = {
     "Available": "🟢 Frei",
     "Occupied": "🔴 Besetzt",
+    "Reserved": "🟡 Reserviert",
     "OutOfService": "⚫ Ausser Betrieb",
+    "Planned": "🔵 In Planung",
     "Unknown": "⚪ Status unbekannt",
 }
 
+# Welcher Ladepunkt-Status den Standort beschreibt: «frei», sobald einer frei ist.
+STANDORT_RANG = ["Available", "Occupied", "Reserved", "OutOfService", "Planned", "Unknown"]
 
-async def _load_stations(client: MobilityHTTPClient) -> list[dict]:
-    """
-    Lädt alle Ladestationen als GeoJSON (gecacht).
+# OCPI-Steckernorm → Bezeichnung, wie sie an der Säule steht.
+STECKER = {
+    "IEC_62196_T2": "Typ 2",
+    "IEC_62196_T2_COMBO": "CCS (Combo 2)",
+    "IEC_62196_T1": "Typ 1",
+    "IEC_62196_T1_COMBO": "CCS (Combo 1)",
+    "CHADEMO": "CHAdeMO",
+    "DOMESTIC_F": "Schuko",
+    "DOMESTIC_J": "Typ 13 (Haushalt CH)",
+    "DOMESTIC_K": "Typ 23 (Haushalt CH)",
+}
+FORMAT = {"SOCKET": "Steckdose", "CABLE": "Kabel"}
 
-    Die GeoJSON-Datei enthält ~8000 Features, jedes ein Ladepunkt.
-    Wir cachen sie 30 Minuten – Standorte ändern sich nicht oft.
+StatusSchluessel = tuple[str, str, str, str]
+
+
+def _ocpi_daten(antwort: Any, was: str) -> Any:
+    """Packt den OCPI-Umschlag aus und prüft den Statuscode im Körper.
+
+    HTTP 200 allein heisst bei OCPI nicht Erfolg: der eigentliche Bescheid
+    steht in `status_code`. Ein anderer Wert als 1000 ist eine Absage der
+    Quelle, und zwar eine mit Begründung — die gehört in die Meldung.
     """
-    try:
-        data = await client.get_json(
-            GEOJSON_URL,
-            cache_prefix="ev_geojson",
-            cache_ttl=1800.0,  # 30 Min
-            limiter_name="ev_charging",
+    if not isinstance(antwort, dict) or "status_code" not in antwort:
+        raise APIError(f"BFE-Ladestationen ({was}): Antwort ohne OCPI-Umschlag.")
+    if antwort.get("status_code") != OCPI_ERFOLG:
+        raise APIError(
+            f"BFE-Ladestationen ({was}): OCPI-Status {antwort.get('status_code')} "
+            f"({antwort.get('status_message') or 'ohne Begründung'})."
         )
-    except Exception as e:
-        raise APIError(f"Ladestationen-Daten nicht abrufbar: {e}")
-
-    features = data.get("features", [])
-    if not features:
-        raise APIError("Keine Ladestationen in den GeoJSON-Daten gefunden.")
-
-    return features
+    return antwort.get("data")
 
 
-async def _load_status(client: MobilityHTTPClient) -> dict[str, str]:
+async def _load_locations(client: MobilityHTTPClient) -> list[dict]:
+    """Lädt alle Ladestandorte (mit Ladepunkten und Steckern), seitenweise.
+
+    Weitergeblättert wird, solange die Quelle eine nächste Seite nennt. Eine
+    Liste ist nie vollständig, nur weil eine Seite kürzer war als verlangt.
     """
-    Lädt den Echtzeit-Status aller Ladepunkte.
+    standorte: list[dict] = []
+    url: str = LOCATIONS_URL
+    params: dict | None = {"limit": LOCATIONS_LIMIT}
+    for _ in range(MAX_SEITEN):
+        try:
+            antwort, naechste = await client.get_json_page(
+                url,
+                params,
+                cache_prefix="ev_locations",
+                cache_ttl=1800.0,  # 30 Min – Standorte ändern sich selten
+                limiter_name="ev_charging",
+            )
+        except APIError:
+            raise
+        except Exception as e:
+            raise APIError(f"Ladestationen-Daten nicht abrufbar: {e}") from e
+        seite = _ocpi_daten(antwort, "Standorte")
+        if not isinstance(seite, list):
+            raise APIError("BFE-Ladestationen (Standorte): `data` ist keine Liste.")
+        standorte.extend(seite)
+        if not naechste:
+            break
+        url, params = naechste, None
+    else:
+        # Abbrechen statt still kürzen: eine halbe Liste sähe aus wie die ganze.
+        raise APIError(f"BFE-Ladestationen (Standorte): mehr als {MAX_SEITEN} Seiten — abgebrochen.")
 
-    Returns: Dict von EvseID → Status ("Available", "Occupied", etc.)
+    sichtbar = [s for s in standorte if s.get("publish", True)]
+    if not sichtbar:
+        # Leer ist bei dieser Quelle keine Auskunft: die Schweiz hat Tausende
+        # öffentliche Ladepunkte. Genau so sah die Störung vom 18.12.2026 aus.
+        raise APIError(
+            "Die BFE-Schnittstelle lieferte keine Ladestandorte. Das ist eine "
+            "Störung der Quelle, kein Befund über die Schweiz."
+        )
+    return sichtbar
+
+
+async def _load_status(client: MobilityHTTPClient) -> tuple[dict[StatusSchluessel, str], bool]:
+    """Lädt den Echtzeit-Status aller Ladepunkte.
+
+    Returns: (Schlüssel → OCPI-Status, vollständig). Der Schlüssel ist
+    `(country_code, party_id, location_id, evse_uid)` — nur zusammen eindeutig.
+
+    Die Schnittstelle liefert höchstens 5000 Einträge je Abfrage, ohne
+    `offset` und ohne `Link`-Kopf. Weitergefragt wird deshalb ab dem Zeitpunkt
+    des letzten Eintrags. Gefiltert wird dort nach Eingangszeit, die nach der
+    Änderungszeit liegt: so überlappen sich die Seiten, statt Lücken zu lassen.
+    Doppelte werden über den Schlüssel zusammengelegt, der spätere gilt.
     """
-    try:
-        data = await client.get_json(
+    status: dict[StatusSchluessel, str] = {}
+    seit = STATUS_SEIT
+    for _ in range(MAX_SEITEN):
+        antwort = await client.get_json(
             STATUS_URL,
+            {"date_from": seit, "limit": STATUS_LIMIT},
             cache_prefix="ev_status",
             cache_ttl=120.0,  # 2 Min – Echtzeit-Daten
             limiter_name="ev_charging",
         )
-    except Exception as e:
-        logger.warning(f"Status-Daten nicht abrufbar: {e}")
-        return {}
+        seite = _ocpi_daten(antwort, "Status")
+        if not isinstance(seite, list):
+            raise APIError("BFE-Ladestationen (Status): `data` ist keine Liste.")
+        for rec in seite:
+            schluessel = (
+                str(rec.get("country_code", "")),
+                str(rec.get("party_id", "")),
+                str(rec.get("location_id", "")),
+                str(rec.get("evse_uid", "")),
+            )
+            if rec.get("status"):
+                status[schluessel] = rec["status"]
+        if len(seite) < STATUS_LIMIT:
+            return status, True
+        naechster = str(seite[-1].get("last_updated", ""))
+        if not naechster or naechster <= seit:
+            # Mehr als eine volle Seite mit demselben Zeitpunkt: weiterfragen
+            # brächte dieselbe Seite. Lieber unvollständig und gesagt.
+            logger.warning("Status-Abfrage kommt bei %s nicht weiter — Status unvollständig.", seit)
+            return status, False
+        seit = naechster
+    logger.warning("Status-Abfrage nach %s Seiten abgebrochen — Status unvollständig.", MAX_SEITEN)
+    return status, False
 
-    status_map: dict[str, str] = {}
-    evse_statuses = data.get("EVSEStatuses", [])
 
-    if isinstance(evse_statuses, list):
-        for operator in evse_statuses:
-            records = operator.get("EVSEStatusRecord", [])
-            if isinstance(records, list):
-                for rec in records:
-                    evse_id = rec.get("EvseID", "")
-                    status = rec.get("EVSEStatus", "Unknown")
-                    if evse_id:
-                        status_map[evse_id] = status
-
-    return status_map
+def _standort_id(loc: dict) -> str:
+    """Eindeutige Kennung eines Standorts: Land/Betreiber/ID, wie im OCPI-Pfad."""
+    return f"{loc.get('country_code', '')}/{loc.get('party_id', '')}/{loc.get('id', '')}"
 
 
-async def _load_station_details(client: MobilityHTTPClient) -> dict[str, dict]:
-    """
-    Lädt die vollständigen Stammdaten aller Ladestationen (EVSEData).
-
-    Dies ist die grosse Datei (~8-25 MB) mit allen Details.
-    Wir cachen sie 1 Stunde.
-    """
-    try:
-        data = await client.get_json(
-            EVSEDATA_URL,
-            cache_prefix="ev_details",
-            cache_ttl=3600.0,  # 1h
-            limiter_name="ev_charging",
+def _ladepunkte(loc: dict, status_map: dict[StatusSchluessel, str]) -> list[dict]:
+    """Die Ladepunkte eines Standorts mit ihrem Status; abgebaute fallen weg."""
+    punkte = []
+    for evse in loc.get("evses") or []:
+        uid = str(evse.get("uid", ""))
+        schluessel = (str(loc.get("country_code", "")), str(loc.get("party_id", "")), str(loc.get("id", "")), uid)
+        live = schluessel in status_map
+        roh = status_map[schluessel] if live else evse.get("status", "UNKNOWN")
+        if roh == REMOVED:
+            continue
+        status = OCPI_STATUS.get(roh, "Unknown")
+        punkte.append(
+            {
+                "evse_id": evse.get("evse_id") or uid,
+                "status": status,
+                "status_display": STATUS_MAP.get(status, f"⚪ {status}"),
+                "status_live": live,
+                "connectors": evse.get("connectors") or [],
+            }
         )
-    except Exception as e:
-        logger.warning(f"Detaildaten nicht abrufbar: {e}")
-        return {}
-
-    details: dict[str, dict] = {}
-    evse_data = data.get("EVSEData", [])
-
-    if isinstance(evse_data, list):
-        for operator in evse_data:
-            op_name = operator.get("OperatorName", "Unbekannt")
-            records = operator.get("EVSEDataRecord", [])
-            if isinstance(records, list):
-                for rec in records:
-                    station_id = rec.get("ChargingStationId", "")
-                    if station_id:
-                        # Bug #2 Fix: ChargingStationNames kommt je nach
-                        # Betreiber als Liste [{"lang":…, "value":…}] ODER
-                        # als einzelnes Dict {"lang":…, "value":…}.
-                        # Normalisierung: immer als Liste behandeln.
-                        names_raw = rec.get("ChargingStationNames", [])
-                        if isinstance(names_raw, dict):
-                            names_raw = [names_raw]
-                        details[station_id] = {
-                            "operator": op_name,
-                            "address": rec.get("Address", {}),
-                            "plugs": rec.get("Plugs", []),
-                            "charging_facilities": rec.get("ChargingFacilities", []),
-                            "is_open_24h": rec.get("IsOpen24Hours", False),
-                            "accessibility": rec.get("Accessibility", ""),
-                            "authentication": rec.get("AuthenticationModes", []),
-                            "payment": rec.get("PaymentOptions", []),
-                            "renewable_energy": rec.get("RenewableEnergy", False),
-                            "hotline": rec.get("HotlinePhoneNumber", ""),
-                            "names": [n.get("value", "") for n in names_raw if isinstance(n, dict) and n.get("value")],
-                        }
-
-    return details
+    return punkte
 
 
-def _parse_geojson_feature(feature: dict, status_map: dict[str, str]) -> dict:
-    """
-    Wandelt ein GeoJSON-Feature in ein LLM-freundliches Format um.
+def _standort_status(punkte: list[dict]) -> str:
+    """Ein Standort ist frei, sobald einer seiner Ladepunkte frei ist."""
+    vorhanden = {p["status"] for p in punkte}
+    for status in STANDORT_RANG:
+        if status in vorhanden:
+            return status
+    return "Unknown"
 
-    Die GeoJSON-Features enthalten leider HTML in 'description'.
-    Wir extrahieren die Kerninfos stattdessen aus der ID und dem Status.
-    """
-    props = feature.get("properties", {})
-    geo = feature.get("geometry", {})
-    coords = geo.get("coordinates", [0, 0])
 
-    station_id = feature.get("id", props.get("location_id", ""))
-    status = status_map.get(station_id, "Unknown")
+def _stecker_text(connector: dict) -> str:
+    norm = connector.get("standard", "")
+    name = STECKER.get(norm, norm or "unbekannt")
+    form = FORMAT.get(connector.get("format", ""))
+    return f"{name} ({form})" if form else name
 
-    return {
-        "id": station_id,
-        "latitude": coords[1] if len(coords) > 1 else None,
-        "longitude": coords[0] if len(coords) > 0 else None,
+
+def _leistung_text(connector: dict) -> str | None:
+    watt = connector.get("max_electric_power")
+    if not isinstance(watt, (int, float)) or watt <= 0:
+        return None
+    kw = watt / 1000
+    kw_text = f"{kw:.0f}" if kw == int(kw) else f"{kw:.1f}"
+    art = "DC" if connector.get("power_type") == "DC" else "AC"
+    return f"{kw_text} kW ({art})"
+
+
+def _station(loc: dict, punkte: list[dict], include_details: bool) -> dict:
+    """Wandelt einen OCPI-Standort in ein LLM-freundliches Format um."""
+    coords = loc.get("coordinates") or {}
+    status = _standort_status(punkte)
+    station: dict[str, Any] = {
+        "id": _standort_id(loc),
+        "name": (loc.get("name") or "").strip(),
+        "latitude": float(coords["latitude"]),
+        "longitude": float(coords["longitude"]),
         "status": status,
         "status_display": STATUS_MAP.get(status, f"⚪ {status}"),
+        "available_points": sum(1 for p in punkte if p["status"] == "Available"),
+        "total_points": len(punkte),
     }
-
-
-def _enrich_with_details(station: dict, details: dict[str, dict]) -> dict:
-    """Reichert eine Station mit Detaildaten an (falls geladen)."""
-    detail = details.get(station["id"])
-    if not detail:
+    if not include_details:
         return station
 
-    enriched = {**station}
+    operator = (loc.get("operator") or {}).get("name")
+    station["operator"] = operator or loc.get("party_id", "")
+    teile = [loc.get("address"), " ".join(t for t in (loc.get("postal_code"), loc.get("city")) if t)]
+    station["address"] = ", ".join(" ".join(str(t).split()) for t in teile if t and str(t).strip())
 
-    if detail.get("names"):
-        enriched["name"] = detail["names"][0]
-    if detail.get("operator"):
-        enriched["operator"] = detail["operator"]
+    stecker: list[str] = []
+    leistung: list[str] = []
+    for p in punkte:
+        for c in p["connectors"]:
+            text = _stecker_text(c)
+            if text not in stecker:
+                stecker.append(text)
+            kw = _leistung_text(c)
+            if kw and kw not in leistung:
+                leistung.append(kw)
+    if stecker:
+        station["plugs"] = stecker
+    if leistung:
+        station["charging_power"] = sorted(leistung, key=lambda t: -float(t.split()[0]))
+    station["is_open_24h"] = bool((loc.get("opening_times") or {}).get("twentyfourseven"))
+    station["charging_points"] = [
+        {k: p[k] for k in ("evse_id", "status", "status_display", "status_live")} for p in punkte
+    ]
+    return station
 
-    addr = detail.get("address", {})
-    if addr:
-        parts = [addr.get("Street", ""), addr.get("PostalCode", ""), addr.get("City", "")]
-        enriched["address"] = " ".join(p for p in parts if p).strip()
 
-    if detail.get("plugs"):
-        enriched["plugs"] = detail["plugs"]
+def _koordinaten(loc: dict) -> tuple[float, float] | None:
+    coords = loc.get("coordinates") or {}
+    try:
+        return float(coords["latitude"]), float(coords["longitude"])
+    except (KeyError, TypeError, ValueError):
+        return None
 
-    facilities = detail.get("charging_facilities", [])
-    if facilities:
-        powers = []
-        for f in facilities:
-            power = f.get("power")
-            ptype = f.get("powertype", "")
-            if power:
-                powers.append(f"{power} kW ({ptype})" if ptype else f"{power} kW")
-        if powers:
-            enriched["charging_power"] = powers
 
-    enriched["is_open_24h"] = detail.get("is_open_24h", False)
-    enriched["accessibility"] = detail.get("accessibility", "")
+async def _status_oder_hinweis(client: MobilityHTTPClient) -> tuple[dict[StatusSchluessel, str], str | None]:
+    """Echtzeit-Status, oder ein leerer Satz samt Hinweis, warum er fehlt.
 
-    if detail.get("renewable_energy"):
-        enriched["renewable_energy"] = True
-
-    return enriched
+    Ohne Status bleiben die Standorte nutzbar — aber nur mit dem Anfangsstand
+    aus den Stammdaten, und das muss in der Antwort stehen.
+    """
+    try:
+        status_map, vollstaendig = await _load_status(client)
+    except APIError as e:
+        logger.warning(f"Status-Daten nicht abrufbar: {e}")
+        return {}, "Echtzeit-Status nicht abrufbar; der Status stammt aus den Stammdaten und kann veraltet sein."
+    if not status_map:
+        return (
+            {},
+            "Die Quelle lieferte keinen Echtzeit-Status; der Status stammt aus den Stammdaten und kann veraltet sein.",
+        )
+    if not vollstaendig:
+        return status_map, "Echtzeit-Status unvollständig geladen; fehlende Ladepunkte zeigen den Stand der Stammdaten."
+    return status_map, None
 
 
 async def find_nearby_chargers(
@@ -251,7 +362,7 @@ async def find_nearby_chargers(
     """
     Sucht E-Ladestationen im Umkreis einer Koordinate.
 
-    Strategie: GeoJSON laden (gecacht), dann lokal mit
+    Strategie: Standorte laden (gecacht), dann lokal mit
     Haversine-Formel filtern. Schneller und API-schonender
     als bei jeder Suche den Bund-Server zu kontaktieren.
 
@@ -259,52 +370,40 @@ async def find_nearby_chargers(
         longitude: Längengrad (z. B. 8.5417 für Zürich HB)
         latitude: Breitengrad (z. B. 47.3769 für Zürich HB)
         radius_km: Suchradius in km (0.1–50)
-        only_available: Nur freie Stationen zeigen
-        include_details: Stammdaten anreichern (Stecker, Betreiber etc.)
+        only_available: Nur Standorte mit mindestens einem freien Ladepunkt
+        include_details: Stammdaten anreichern (Stecker, Leistung, Betreiber)
         limit: Max. Ergebnisse
     """
-    # SDK-003: granular progress over the (sequential) data loads.
+    # SDK-003: granular progress over the data loads.
     total_steps = 3.0 if include_details else 2.0
 
-    # 1. Stationen und Status laden
-    features = await _load_stations(client)
-    await _report(on_progress, 1, total_steps, f"{len(features)} Ladestationen geladen")
-    status_map = await _load_status(client)
+    # 1. Standorte und Status laden
+    standorte = await _load_locations(client)
+    await _report(on_progress, 1, total_steps, f"{len(standorte)} Ladestandorte geladen")
+    status_map, hinweis = await _status_oder_hinweis(client)
     await _report(on_progress, 2, total_steps, "Echtzeit-Status geladen")
 
-    # 2. Details laden (optional, grosse Datei)
-    details: dict[str, dict] = {}
-    if include_details:
-        try:
-            details = await _load_station_details(client)
-        except Exception as e:
-            logger.warning(f"Details konnten nicht geladen werden: {e}")
-        await _report(on_progress, 3, total_steps, "Detaildaten geladen")
-
-    # 3. Filtern nach Distanz
+    # 2. Filtern nach Distanz
     results = []
-    for feature in features:
-        geo = feature.get("geometry", {})
-        coords = geo.get("coordinates", [])
-        if len(coords) < 2:
+    for loc in standorte:
+        punkt = _koordinaten(loc)
+        if punkt is None:
             continue
-
-        flon, flat = coords[0], coords[1]
-        dist = haversine_km(latitude, longitude, flat, flon)
-
+        dist = haversine_km(latitude, longitude, punkt[0], punkt[1])
         if dist <= radius_km:
-            station = _parse_geojson_feature(feature, status_map)
+            punkte = _ladepunkte(loc, status_map)
+            if not punkte:
+                continue  # nur abgebaute Ladepunkte
+            station = _station(loc, punkte, include_details)
             station["distance_km"] = round(dist, 2)
-
-            if include_details:
-                station = _enrich_with_details(station, details)
-
             results.append(station)
+    if include_details:
+        await _report(on_progress, 3, total_steps, "Stammdaten angereichert")
 
-    # 4. Sortieren nach Distanz
+    # 3. Sortieren nach Distanz
     results.sort(key=lambda x: x.get("distance_km", 999))
 
-    # 5. Filtern nach Verfügbarkeit
+    # 4. Filtern nach Verfügbarkeit
     if only_available:
         results = [r for r in results if r.get("status") == "Available"]
 
@@ -317,7 +416,7 @@ async def find_nearby_chargers(
     total = len(results)
     results = results[:limit]
 
-    return {
+    antwort = {
         "search": {
             "latitude": latitude,
             "longitude": longitude,
@@ -330,11 +429,14 @@ async def find_nearby_chargers(
         "stations": results,
         "source": "ich-tanke-strom.ch (Bundesamt für Energie BFE)",
         "hint": (
-            "Status-Daten sind Echtzeit. 'Frei' bedeutet, der Ladepunkt "
-            "ist aktuell nicht belegt. Detaillierte Infos (Stecker, Leistung) "
-            "kommen aus den Stammdaten."
+            "Status-Daten sind Echtzeit. Ein Standort gilt als 'Frei', sobald "
+            "einer seiner Ladepunkte frei ist; available_points/total_points "
+            "nennen die Zahl. Stecker und Leistung kommen aus den Stammdaten."
         ),
     }
+    if hinweis:
+        antwort["warning"] = hinweis
+    return antwort
 
 
 async def get_charger_status(
@@ -345,31 +447,57 @@ async def get_charger_status(
     Prüft den Echtzeit-Status von Ladestationen.
 
     Args:
-        station_ids: Liste von Station-IDs (z. B. ["CH*SWI*E10382"]).
-                     Wenn leer: Gesamtstatistik über alle Stationen.
+        station_ids: Standort-IDs aus road_find_charger (z. B. "CH/SUI/46455")
+                     oder Ladepunkt-IDs (EVSE-ID, z. B. "CH*SUI*E1951").
+                     Wenn leer: Gesamtstatistik über alle Ladepunkte.
     """
-    status_map = await _load_status(client)
+    standorte = await _load_locations(client)
+    status_map, hinweis = await _status_oder_hinweis(client)
 
     if station_ids:
-        results = {}
+        nach_standort = {_standort_id(loc): loc for loc in standorte}
+        nach_punkt: dict[str, dict] = {}
+        for loc in standorte:
+            for p in _ladepunkte(loc, status_map):
+                nach_punkt.setdefault(p["evse_id"], p)
+
+        results: dict[str, dict] = {}
         for sid in station_ids:
-            status = status_map.get(sid, "Not found")
-            results[sid] = {
-                "status": status,
-                "display": STATUS_MAP.get(status, f"⚪ {status}"),
-            }
-        return {
-            "requested": len(station_ids),
-            "stations": results,
-        }
+            if sid in nach_standort:
+                punkte = _ladepunkte(nach_standort[sid], status_map)
+                status = _standort_status(punkte)
+                results[sid] = {
+                    "status": status,
+                    "display": STATUS_MAP.get(status, f"⚪ {status}"),
+                    "available_points": sum(1 for p in punkte if p["status"] == "Available"),
+                    "total_points": len(punkte),
+                }
+            elif sid in nach_punkt:
+                p = nach_punkt[sid]
+                results[sid] = {"status": p["status"], "display": p["status_display"], "status_live": p["status_live"]}
+            else:
+                results[sid] = {"status": "Not found", "display": "⚪ Not found"}
+        antwort: dict[str, Any] = {"requested": len(station_ids), "stations": results}
+        if hinweis:
+            antwort["warning"] = hinweis
+        return antwort
 
     # Gesamtstatistik
     counts: dict[str, int] = {}
-    for status in status_map.values():
-        counts[status] = counts.get(status, 0) + 1
+    total = live = 0
+    for loc in standorte:
+        for p in _ladepunkte(loc, status_map):
+            total += 1
+            live += p["status_live"]
+            counts[p["status"]] = counts.get(p["status"], 0) + 1
 
-    return {
-        "total_charging_points": len(status_map),
+    antwort = {
+        "total_charging_points": total,
+        "total_locations": len(standorte),
+        "points_with_live_status": live,
         "status_distribution": {STATUS_MAP.get(k, k): v for k, v in sorted(counts.items())},
-        "source": "ich-tanke-strom.ch (Echtzeit)",
+        "source": "ich-tanke-strom.ch (Bundesamt für Energie BFE, Echtzeit)",
     }
+    if hinweis:
+        antwort["warning"] = hinweis
+    return antwort

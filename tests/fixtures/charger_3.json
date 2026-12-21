@@ -1,688 +1,76 @@
 {
-  "EVSEData": [
+  "data": [
     {
-      "EVSEDataRecord": [
-        {
-          "Accessibility": "Paying publicly accessible",
-          "AccessibilityLocation": "OnStreet",
-          "Address": {
-            "City": "Meyrin",
-            "Country": "CHE",
-            "PostalCode": "1217",
-            "Street": "SIG CERN Esplanade des Particules",
-            "Floor": null,
-            "Region": null,
-            "ParkingSpot": null,
-            "ParkingFacility": null
-          },
-          "AuthenticationModes": [
-            "NFC RFID Classic",
-            "NFC RFID DESFire",
-            "Direct Payment"
-          ],
-          "CalibrationLawDataAvailability": "Not Available",
-          "ChargingFacilities": [
-            {
-              "Amperage": "32",
-              "Voltage": "230",
-              "power": "22.0",
-              "powertype": "AC_3_PHASE"
-            }
-          ],
-          "ChargingStationNames": [
-            {
-              "lang": "en",
-              "value": "SIG CERN Esplanade des Particules"
-            },
-            {
-              "lang": "fr",
-              "value": "SIG CERN Esplanade des Particules"
-            },
-            {
-              "lang": "de",
-              "value": "SIG CERN Esplanade des Particules"
-            }
-          ],
-          "DynamicInfoAvailable": "true",
-          "EvseID": "CH*CCI*E22078",
-          "GeoCoordinates": {
-            "Google": "46.23432 6.055602"
-          },
-          "HotlinePhoneNumber": "+41800292929",
-          "IsHubjectCompatible": true,
-          "IsOpen24Hours": true,
-          "Plugs": [
-            "Type 2 Outlet"
-          ],
-          "RenewableEnergy": false,
-          "ValueAddedServices": [
-            "None"
-          ],
-          "ChargingStationId": "CH*CCI*E22078",
-          "ClearinghouseID": null,
-          "OpeningTimes": null,
-          "GeoChargingPointEntrance": {
-            "Google": "None None"
-          },
-          "ChargingStationLocationReference": null,
-          "EnergySource": null,
-          "EnvironmentalImpact": null,
-          "LocationImage": null,
-          "SuboperatorName": null,
-          "MaxCapacity": null,
-          "AdditionalInfo": null,
-          "ChargingPoolID": null,
-          "DynamicPowerLevel": null,
-          "HardwareManufacturer": null,
-          "HubOperatorID": null
-        },
-        {
-          "Accessibility": "Paying publicly accessible",
-          "AccessibilityLocation": "OnStreet",
-          "Address": {
-            "City": "Meyrin",
-            "Country": "CHE",
-            "PostalCode": "1217",
-            "Street": "SIG CERN Esplanade des Particules",
-            "Floor": null,
-            "Region": null,
-            "ParkingSpot": null,
-            "ParkingFacility": null
-          },
-          "AuthenticationModes": [
-            "NFC RFID Classic",
-            "NFC RFID DESFire",
-            "Direct Payment"
-          ],
-          "CalibrationLawDataAvailability": "Not Available",
-          "ChargingFacilities": [
-            {
-              "Amperage": "32",
-              "Voltage": "230",
-              "power": "22.0",
-              "powertype": "AC_3_PHASE"
-            }
-          ],
-          "ChargingStationNames": [
-            {
-              "lang": "en",
-              "value": "SIG CERN Esplanade des Particules"
-            },
-            {
-              "lang": "fr",
-              "value": "SIG CERN Esplanade des Particules"
-            },
-            {
-              "lang": "de",
-              "value": "SIG CERN Esplanade des Particules"
-            }
-          ],
-          "DynamicInfoAvailable": "true",
-          "EvseID": "CH*CCI*E22076",
-          "GeoCoordinates": {
-            "Google": "46.23432 6.055602"
-          },
-          "HotlinePhoneNumber": "+41800292929",
-          "IsHubjectCompatible": true,
-          "IsOpen24Hours": true,
-          "Plugs": [
-            "Type 2 Outlet"
-          ],
-          "RenewableEnergy": false,
-          "ValueAddedServices": [
-            "None"
-          ],
-          "ChargingStationId": "CH*CCI*E22076",
-          "ClearinghouseID": null,
-          "OpeningTimes": null,
-          "GeoChargingPointEntrance": {
-            "Google": "None None"
-          },
-          "ChargingStationLocationReference": null,
-          "EnergySource": null,
-          "EnvironmentalImpact": null,
-          "LocationImage": null,
-          "SuboperatorName": null,
-          "MaxCapacity": null,
-          "AdditionalInfo": null,
-          "ChargingPoolID": null,
-          "DynamicPowerLevel": null,
-          "HardwareManufacturer": null,
-          "HubOperatorID": null
-        },
-        {
-          "Accessibility": "Paying publicly accessible",
-          "AccessibilityLocation": "OnStreet",
-          "Address": {
-            "City": "Meyrin",
-            "Country": "CHE",
-            "PostalCode": "1217",
-            "Street": "SIG CERN Esplanade des Particules",
-            "Floor": null,
-            "Region": null,
-            "ParkingSpot": null,
-            "ParkingFacility": null
-          },
-          "AuthenticationModes": [
-            "NFC RFID Classic",
-            "NFC RFID DESFire",
-            "Direct Payment"
-          ],
-          "CalibrationLawDataAvailability": "Not Available",
-          "ChargingFacilities": [
-            {
-              "Amperage": "32",
-              "Voltage": "230",
-              "power": "22.0",
-              "powertype": "AC_3_PHASE"
-            }
-          ],
-          "ChargingStationNames": [
-            {
-              "lang": "en",
-              "value": "SIG CERN Esplanade des Particules"
-            },
-            {
-              "lang": "fr",
-              "value": "SIG CERN Esplanade des Particules"
-            },
-            {
-              "lang": "de",
-              "value": "SIG CERN Esplanade des Particules"
-            }
-          ],
-          "DynamicInfoAvailable": "true",
-          "EvseID": "CH*CCI*E22079",
-          "GeoCoordinates": {
-            "Google": "46.23432 6.055602"
-          },
-          "HotlinePhoneNumber": "+41800292929",
-          "IsHubjectCompatible": true,
-          "IsOpen24Hours": true,
-          "Plugs": [
-            "Type 2 Outlet"
-          ],
-          "RenewableEnergy": false,
-          "ValueAddedServices": [
-            "None"
-          ],
-          "ChargingStationId": "CH*CCI*E22079",
-          "ClearinghouseID": null,
-          "OpeningTimes": null,
-          "GeoChargingPointEntrance": {
-            "Google": "None None"
-          },
-          "ChargingStationLocationReference": null,
-          "EnergySource": null,
-          "EnvironmentalImpact": null,
-          "LocationImage": null,
-          "SuboperatorName": null,
-          "MaxCapacity": null,
-          "AdditionalInfo": null,
-          "ChargingPoolID": null,
-          "DynamicPowerLevel": null,
-          "HardwareManufacturer": null,
-          "HubOperatorID": null
-        }
-      ],
-      "OperatorID": "CH*CCC",
-      "OperatorName": "Move"
+      "country_code": "CH",
+      "party_id": "SIN",
+      "id": "3181c464-d1e4-4463-aaa4-988874eed00c",
+      "publish": true,
+      "name": "Ch. Posch & Partner AG",
+      "address": "Dorfstrasse 53, 8800 Thalwil, Schweiz",
+      "city": "Thalwil",
+      "postal_code": "8800",
+      "state": "Zürich",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "47.2878852",
+        "longitude": "8.5636625"
+      },
+      "evses": [],
+      "operator": {
+        "name": "Sintio",
+        "website": "https://sintio.ch"
+      },
+      "time_zone": "Europe/Zurich",
+      "last_updated": "2026-11-17T09:54:48Z"
     },
     {
-      "EVSEDataRecord": [
-        {
-          "Accessibility": "Free publicly accessible",
-          "AdditionalInfo": null,
-          "Address": {
-            "City": "Sirnach",
-            "Country": "CHE",
-            "HouseNum": "",
-            "PostalCode": "9573",
-            "Street": "Parkweg 2",
-            "ParkingFacility": false,
-            "Floor": null,
-            "Region": null,
-            "ParkingSpot": null
-          },
-          "AuthenticationModes": [
-            "REMOTE",
-            "NFC RFID Classic",
-            "NFC RFID DESFire"
-          ],
-          "ChargingFacilities": [
-            {
-              "Amperage": 32.0,
-              "Voltage": 230.0,
-              "power": 22.0,
-              "powertype": "AC_3_PHASE"
-            }
-          ],
-          "ChargingStationId": "CH*ECUEGHPTGPB839WG4J9C5Q3YLV5783",
-          "DynamicInfoAvailable": "auto",
-          "EvseID": "CH*ECUEGHPTGPB839WG4J9C5Q3YLV5783",
-          "GeoCoordinates": {
-            "Google": "47.43958 9.006634"
-          },
-          "HotlinePhoneNumber": "+41415101717",
-          "IsHubjectCompatible": true,
-          "IsOpen24Hours": true,
-          "MaxCapacity": 0,
-          "PaymentOptions": [
-            "Direct"
-          ],
-          "Plugs": [
-            "Type 2 Outlet"
-          ],
-          "ValueAddedServices": [
-            "DynamicPricing"
-          ],
-          "deltaType": "insert",
-          "ChargingStationNames": [
-            {
-              "lang": "en",
-              "value": "Parkplatz 39"
-            },
-            {
-              "lang": "de",
-              "value": "Parkplatz 39"
-            }
-          ],
-          "DynamicPowerLevel": false,
-          "RenewableEnergy": false,
-          "CalibrationLawDataAvailability": "Not Available",
-          "AccessibilityLocation": "OnStreet",
-          "ClearinghouseID": null,
-          "OpeningTimes": null,
-          "GeoChargingPointEntrance": {
-            "Google": "None None"
-          },
-          "ChargingStationLocationReference": null,
-          "EnergySource": null,
-          "EnvironmentalImpact": null,
-          "LocationImage": null,
-          "SuboperatorName": null,
-          "ChargingPoolID": null,
-          "HardwareManufacturer": null,
-          "HubOperatorID": null
-        },
-        {
-          "Accessibility": "Free publicly accessible",
-          "AdditionalInfo": null,
-          "Address": {
-            "City": "Neftenbach",
-            "Country": "CHE",
-            "HouseNum": "",
-            "PostalCode": "8413",
-            "Street": "Schulstrasse 20D",
-            "ParkingFacility": false,
-            "Floor": null,
-            "Region": null,
-            "ParkingSpot": null
-          },
-          "AuthenticationModes": [
-            "REMOTE",
-            "NFC RFID Classic",
-            "NFC RFID DESFire"
-          ],
-          "ChargingFacilities": [
-            {
-              "Amperage": 32.0,
-              "Voltage": 230.0,
-              "power": 22.0,
-              "powertype": "AC_3_PHASE"
-            }
-          ],
-          "ChargingStationId": "CH*ECUEFCSWWWG9BSDPXWT337E9TUUPZS",
-          "DynamicInfoAvailable": "auto",
-          "EvseID": "CH*ECUEFCSWWWG9BSDPXWT337E9TUUPZS",
-          "GeoCoordinates": {
-            "Google": "47.525955 8.664541"
-          },
-          "HotlinePhoneNumber": "+41415101717",
-          "IsHubjectCompatible": true,
-          "IsOpen24Hours": true,
-          "MaxCapacity": 0,
-          "PaymentOptions": [
-            "Direct"
-          ],
-          "Plugs": [
-            "Type 2 Outlet"
-          ],
-          "ValueAddedServices": [
-            "DynamicPricing"
-          ],
-          "deltaType": "insert",
-          "ChargingStationNames": [
-            {
-              "lang": "en",
-              "value": "ACE0593278"
-            },
-            {
-              "lang": "de",
-              "value": "ACE0593278"
-            }
-          ],
-          "DynamicPowerLevel": false,
-          "RenewableEnergy": false,
-          "CalibrationLawDataAvailability": "Not Available",
-          "AccessibilityLocation": "OnStreet",
-          "ClearinghouseID": null,
-          "OpeningTimes": null,
-          "GeoChargingPointEntrance": {
-            "Google": "None None"
-          },
-          "ChargingStationLocationReference": null,
-          "EnergySource": null,
-          "EnvironmentalImpact": null,
-          "LocationImage": null,
-          "SuboperatorName": null,
-          "ChargingPoolID": null,
-          "HardwareManufacturer": null,
-          "HubOperatorID": null
-        },
-        {
-          "Accessibility": "Free publicly accessible",
-          "AdditionalInfo": null,
-          "Address": {
-            "City": "Müstair",
-            "Country": "CHE",
-            "HouseNum": "",
-            "PostalCode": "7537",
-            "Street": "Plaz d'Immez 62",
-            "ParkingFacility": false,
-            "Floor": null,
-            "Region": null,
-            "ParkingSpot": null
-          },
-          "AuthenticationModes": [
-            "REMOTE",
-            "NFC RFID Classic",
-            "NFC RFID DESFire"
-          ],
-          "ChargingFacilities": [
-            {
-              "Amperage": 32.0,
-              "Voltage": 230.0,
-              "power": 22.0,
-              "powertype": "AC_3_PHASE"
-            }
-          ],
-          "ChargingStationId": "CH*ECUEALVZL89BFEPYQ8GS54HMYV5JVX",
-          "DynamicInfoAvailable": "auto",
-          "EvseID": "CH*ECUEALVZL89BFEPYQ8GS54HMYV5JVX",
-          "GeoCoordinates": {
-            "Google": "46.626709 10.446451"
-          },
-          "HotlinePhoneNumber": "+41415101717",
-          "IsHubjectCompatible": true,
-          "IsOpen24Hours": true,
-          "MaxCapacity": 0,
-          "PaymentOptions": [
-            "Direct"
-          ],
-          "Plugs": [
-            "Type 2 Outlet"
-          ],
-          "ValueAddedServices": [
-            "DynamicPricing"
-          ],
-          "deltaType": "insert",
-          "ChargingStationNames": [
-            {
-              "lang": "en",
-              "value": "Hotel Helvetia - Ladestation 1"
-            },
-            {
-              "lang": "de",
-              "value": "Hotel Helvetia - Ladestation 1"
-            }
-          ],
-          "DynamicPowerLevel": false,
-          "RenewableEnergy": false,
-          "CalibrationLawDataAvailability": "Not Available",
-          "AccessibilityLocation": "OnStreet",
-          "ClearinghouseID": null,
-          "OpeningTimes": null,
-          "GeoChargingPointEntrance": {
-            "Google": "None None"
-          },
-          "ChargingStationLocationReference": null,
-          "EnergySource": null,
-          "EnvironmentalImpact": null,
-          "LocationImage": null,
-          "SuboperatorName": null,
-          "ChargingPoolID": null,
-          "HardwareManufacturer": null,
-          "HubOperatorID": null
-        }
-      ],
-      "OperatorID": "CH*ECU",
-      "OperatorName": "eCarUp"
+      "country_code": "CH",
+      "party_id": "SIN",
+      "id": "319d0341-ebed-46eb-b230-522367b2f527",
+      "publish": true,
+      "name": "Galgenen, Obergasse 18",
+      "address": "Obergasse, 8854 Galgenen, Schweiz",
+      "city": "Galgenen",
+      "postal_code": "8854",
+      "state": "Schwyz",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "47.1767662",
+        "longitude": "8.874771"
+      },
+      "evses": [],
+      "operator": {
+        "name": "Sintio",
+        "website": "https://sintio.ch"
+      },
+      "time_zone": "Europe/Zurich",
+      "last_updated": "2026-11-17T09:54:48Z"
     },
     {
-      "EVSEDataRecord": [
-        {
-          "EvseID": "CHFASE4150401",
-          "Accessibility": "Free publicly accessible",
-          "Address": {
-            "City": "Zizers",
-            "Country": "CHE",
-            "Street": "Rastplatz Apfelwuhr Nord A13",
-            "HouseNum": "n/a",
-            "PostalCode": "7205",
-            "ParkingFacility": true,
-            "Floor": null,
-            "Region": null,
-            "ParkingSpot": null
-          },
-          "AuthenticationModes": [
-            "NFC RFID Classic",
-            "REMOTE",
-            "Direct Payment"
-          ],
-          "PaymentOptions": [
-            "Direct",
-            "Contract"
-          ],
-          "ChargingStationId": "50819",
-          "ChargingStationNames": [
-            {
-              "lang": "en",
-              "value": "Apfelwuhr Nord"
-            }
-          ],
-          "DynamicInfoAvailable": "auto",
-          "GeoCoordinates": {
-            "Google": "46.95768 9.54895"
-          },
-          "HotlinePhoneNumber": "+41415391092",
-          "IsHubjectCompatible": false,
-          "IsOpen24Hours": true,
-          "Plugs": [
-            "CCS Combo 2 Plug (Cable Attached)"
-          ],
-          "ChargingFacilities": [
-            {
-              "Voltage": 600,
-              "power": 300,
-              "powertype": "DC"
-            }
-          ],
-          "lastUpdate": "2024-10-03T11:03:17Z",
-          "ValueAddedServices": [
-            "None"
-          ],
-          "RenewableEnergy": true,
-          "CalibrationLawDataAvailability": "Not Available",
-          "AccessibilityLocation": "OnStreet",
-          "ClearinghouseID": null,
-          "OpeningTimes": null,
-          "GeoChargingPointEntrance": {
-            "Google": "None None"
-          },
-          "ChargingStationLocationReference": null,
-          "EnergySource": null,
-          "EnvironmentalImpact": null,
-          "LocationImage": null,
-          "SuboperatorName": null,
-          "MaxCapacity": null,
-          "AdditionalInfo": null,
-          "ChargingPoolID": null,
-          "DynamicPowerLevel": null,
-          "HardwareManufacturer": null,
-          "HubOperatorID": null
-        },
-        {
-          "EvseID": "CHFASE4150402",
-          "Accessibility": "Free publicly accessible",
-          "Address": {
-            "City": "Zizers",
-            "Country": "CHE",
-            "Street": "Rastplatz Apfelwuhr Nord A13",
-            "HouseNum": "n/a",
-            "PostalCode": "7205",
-            "ParkingFacility": true,
-            "Floor": null,
-            "Region": null,
-            "ParkingSpot": null
-          },
-          "AuthenticationModes": [
-            "NFC RFID Classic",
-            "REMOTE",
-            "Direct Payment"
-          ],
-          "PaymentOptions": [
-            "Direct",
-            "Contract"
-          ],
-          "ChargingStationId": "50819",
-          "ChargingStationNames": [
-            {
-              "lang": "en",
-              "value": "Apfelwuhr Nord"
-            }
-          ],
-          "DynamicInfoAvailable": "auto",
-          "GeoCoordinates": {
-            "Google": "46.95768 9.54895"
-          },
-          "HotlinePhoneNumber": "+41415391092",
-          "IsHubjectCompatible": false,
-          "IsOpen24Hours": true,
-          "Plugs": [
-            "CHAdeMO",
-            "CCS Combo 2 Plug (Cable Attached)"
-          ],
-          "ChargingFacilities": [
-            {
-              "Voltage": 400,
-              "power": 50,
-              "powertype": "DC"
-            },
-            {
-              "Voltage": 600,
-              "power": 300,
-              "powertype": "DC"
-            }
-          ],
-          "lastUpdate": "2024-10-03T09:21:47Z",
-          "ValueAddedServices": [
-            "None"
-          ],
-          "RenewableEnergy": true,
-          "CalibrationLawDataAvailability": "Not Available",
-          "AccessibilityLocation": "OnStreet",
-          "ClearinghouseID": null,
-          "OpeningTimes": null,
-          "GeoChargingPointEntrance": {
-            "Google": "None None"
-          },
-          "ChargingStationLocationReference": null,
-          "EnergySource": null,
-          "EnvironmentalImpact": null,
-          "LocationImage": null,
-          "SuboperatorName": null,
-          "MaxCapacity": null,
-          "AdditionalInfo": null,
-          "ChargingPoolID": null,
-          "DynamicPowerLevel": null,
-          "HardwareManufacturer": null,
-          "HubOperatorID": null
-        },
-        {
-          "EvseID": "CHFASE4150403",
-          "Accessibility": "Free publicly accessible",
-          "Address": {
-            "City": "Zizers",
-            "Country": "CHE",
-            "Street": "Rastplatz Apfelwuhr Nord A13",
-            "HouseNum": "n/a",
-            "PostalCode": "7205",
-            "ParkingFacility": true,
-            "Floor": null,
-            "Region": null,
-            "ParkingSpot": null
-          },
-          "AuthenticationModes": [
-            "NFC RFID Classic",
-            "REMOTE",
-            "Direct Payment"
-          ],
-          "PaymentOptions": [
-            "Direct",
-            "Contract"
-          ],
-          "ChargingStationId": "50819",
-          "ChargingStationNames": [
-            {
-              "lang": "en",
-              "value": "Apfelwuhr Nord"
-            }
-          ],
-          "DynamicInfoAvailable": "auto",
-          "GeoCoordinates": {
-            "Google": "46.95768 9.54895"
-          },
-          "HotlinePhoneNumber": "+41415391092",
-          "IsHubjectCompatible": false,
-          "IsOpen24Hours": true,
-          "Plugs": [
-            "CCS Combo 2 Plug (Cable Attached)"
-          ],
-          "ChargingFacilities": [
-            {
-              "Voltage": 600,
-              "power": 300,
-              "powertype": "DC"
-            }
-          ],
-          "lastUpdate": "2024-10-03T10:46:10Z",
-          "ValueAddedServices": [
-            "None"
-          ],
-          "RenewableEnergy": true,
-          "CalibrationLawDataAvailability": "Not Available",
-          "AccessibilityLocation": "OnStreet",
-          "ClearinghouseID": null,
-          "OpeningTimes": null,
-          "GeoChargingPointEntrance": {
-            "Google": "None None"
-          },
-          "ChargingStationLocationReference": null,
-          "EnergySource": null,
-          "EnvironmentalImpact": null,
-          "LocationImage": null,
-          "SuboperatorName": null,
-          "MaxCapacity": null,
-          "AdditionalInfo": null,
-          "ChargingPoolID": null,
-          "DynamicPowerLevel": null,
-          "HardwareManufacturer": null,
-          "HubOperatorID": null
-        }
-      ],
-      "OperatorID": "CH*FASTNED",
-      "OperatorName": "Fastned"
+      "country_code": "CH",
+      "party_id": "SIN",
+      "id": "32684490-4977-40fb-a5a2-2dc28111ec57",
+      "publish": true,
+      "name": "Erlenweg 8.1, 6010 Kriens (ewl Ladelösung 2.0)",
+      "address": "Erlenweg 8, 6010 Kriens, Schweiz",
+      "city": "Kriens",
+      "postal_code": "6010",
+      "state": "Luzern",
+      "country": "CHE",
+      "coordinates": {
+        "latitude": "47.036794",
+        "longitude": "8.2756937"
+      },
+      "evses": [],
+      "operator": {
+        "name": "Sintio",
+        "website": "https://sintio.ch"
+      },
+      "time_zone": "Europe/Zurich",
+      "last_updated": "2026-11-17T09:54:48Z"
     }
-  ]
+  ],
+  "status_code": 1000,
+  "status_message": "Success",
+  "timestamp": "2026-12-21T08:13:52.692Z"
 }

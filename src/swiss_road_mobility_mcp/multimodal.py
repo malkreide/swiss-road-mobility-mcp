@@ -312,7 +312,7 @@ async def build_mobility_snapshot(
 
     client = MobilityHTTPClient()
     client.register_limiter("sharedmobility", RateLimiter(max_requests=30, window_seconds=60))
-    client.register_limiter("ev_charging", RateLimiter(max_requests=10, window_seconds=60))
+    client.register_limiter("ev_charging", RateLimiter(max_requests=30, window_seconds=60))
 
     # ── Parallele Abfragen ─────────────────────────────────────────────────
     tasks = {

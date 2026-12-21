@@ -264,6 +264,58 @@ class MobilityHTTPClient:
             if cached is not None:
                 return cached
 
+        response = await self._anfrage(url, params, limiter_name)
+
+        # 4. Parse & Cache
+        result = response.json()
+        if cache_empty or result:
+            self._cache.set(cache_prefix, cache_params, result, cache_ttl)
+        return result
+
+    async def get_json_page(
+        self,
+        url: str,
+        params: dict | None = None,
+        cache_prefix: str = "default",
+        cache_ttl: float = 60.0,
+        limiter_name: str | None = None,
+    ) -> tuple[Any, str | None]:
+        """Wie `get_json`, dazu die Adresse der naechsten Seite.
+
+        Die naechste Seite steht im Kopf `Link: <…>; rel="next"`, nicht im
+        Koerper. Fehlt er, war das die letzte Seite. Eine Seite ist nicht
+        schon deshalb die letzte, weil sie weniger Eintraege traegt als
+        verlangt — die BFE-Schnittstelle sagt das ausdruecklich —, also
+        entscheidet allein der Kopf.
+
+        Gecacht wird beides zusammen, unter einem eigenen Praefix: sonst
+        kaeme aus einem Cache-Treffer eine Seite ohne Fortsetzung zurueck,
+        und die Liste hoerte still nach der ersten auf.
+
+        Die naechste Adresse traegt ihre Abfrage selbst (`?offset=…&limit=…`).
+        Ohne `params` wird sie deshalb in Adresse und Parameter zerlegt: httpx
+        ersetzt die Abfrage einer URL durch jedes `params`, auch durch ein
+        leeres — und fragte dann wieder Seite 1 ab.
+        """
+        if params is None:
+            adresse = httpx.URL(url)
+            params = dict(adresse.params)
+            url = str(adresse.copy_with(query=None))
+        prefix = f"{cache_prefix}:seite"
+        cache_params = {"url": url, **params}
+
+        cached = self._cache.get(prefix, cache_params)
+        if cached is not None:
+            return cached["daten"], cached["naechste"]
+
+        response = await self._anfrage(url, params, limiter_name)
+        daten = response.json()
+        naechste = response.links.get("next", {}).get("url")
+        self._cache.set(prefix, cache_params, {"daten": daten, "naechste": naechste}, cache_ttl)
+        return daten, naechste
+
+    async def _anfrage(self, url: str, params: dict, limiter_name: str | None) -> httpx.Response:
+        """Tuersteher, dann die Anfrage mit ihren Wiederholungen."""
         # 2. Rate Limit
         if limiter_name and limiter_name in self._rate_limiters:
             limiter = self._rate_limiters[limiter_name]
@@ -275,13 +327,7 @@ class MobilityHTTPClient:
             limiter.record()
 
         # 3. Request
-        response = await self._get_with_retries(url, params)
-
-        # 4. Parse & Cache
-        result = response.json()
-        if cache_empty or result:
-            self._cache.set(cache_prefix, cache_params, result, cache_ttl)
-        return result
+        return await self._get_with_retries(url, params)
 
     async def _get_with_retries(self, url: str, params: dict) -> httpx.Response:
         """

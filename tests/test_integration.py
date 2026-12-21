@@ -46,7 +46,7 @@ async def client():
     """Erstellt einen HTTP-Client für die Tests."""
     c = MobilityHTTPClient()
     c.register_limiter("sharedmobility", RateLimiter(max_requests=10, window_seconds=60))
-    c.register_limiter("ev_charging", RateLimiter(max_requests=5, window_seconds=60))
+    c.register_limiter("ev_charging", RateLimiter(max_requests=30, window_seconds=60))
     yield c
     await c.close()
 
@@ -217,10 +217,15 @@ class TestEVCharging:
             limit=5,
         )
         assert "stations" in result
-        if result["stations"]:
-            station = result["stations"][0]
-            assert "distance_km" in station
-            assert station["distance_km"] <= 1.0
+        assert result["stations"], "Im Umkreis von 1 km um Zürich HB sollte es Ladestationen geben"
+        station = result["stations"][0]
+        assert "distance_km" in station
+        assert station["distance_km"] <= 1.0
+        # Die Stammdaten muessen wirklich ankommen. Seit dem 18.12.2026 kamen
+        # sie still nicht mehr an (die OICP-Datei war leer), und dieser Test
+        # blieb gruen, weil er nur die Distanz pruefte.
+        mit_steckern = [s for s in result["stations"] if s.get("plugs")]
+        assert mit_steckern, f"keine Station mit Steckerangaben: {result['stations']}"
 
     @pytest.mark.asyncio
     async def test_charger_overall_status(self, client):
@@ -228,6 +233,10 @@ class TestEVCharging:
         result = await get_charger_status(client)
         assert "total_charging_points" in result
         assert result["total_charging_points"] > 1000, "Die Schweiz hat >1000 Ladepunkte"
+        # Echtzeit heisst: aus der Statusabfrage, nicht aus dem Anfangsstand
+        # der Stammdaten. Ohne diese Zeile faellt ein leerer Status nicht auf.
+        assert result["points_with_live_status"] > 1000, result
+        assert "warning" not in result, result["warning"]
 
     @pytest.mark.asyncio
     async def test_find_only_available(self, client):
@@ -241,5 +250,8 @@ class TestEVCharging:
             include_details=False,
         )
         assert "stations" in result
+        # Ohne diese Zeile prueft die Schleife darunter nichts, sobald keine
+        # einzige Station frei gemeldet wird — genau so seit dem 18.12.2026.
+        assert result["stations"], "In Bern sollte im Umkreis von 5 km eine Station frei sein"
         for station in result["stations"]:
             assert station.get("status") == "Available"

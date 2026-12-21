@@ -1,6 +1,76 @@
 [
   {
     "geometry": {
+      "x": 7.616099,
+      "y": 46.77697,
+      "spatialReference": {
+        "wkid": 4326
+      }
+    },
+    "attributes": {
+      "provider_id": "donkey_thun",
+      "provider_name": "Donkey Republic Thun",
+      "provider_phone": "+41315391890",
+      "provider_timezone": "Europe/Zurich",
+      "provider_apps_ios_store_uri": "https://apps.apple.com/pl/app/donkey-republic/id933526449",
+      "provider_apps_android_store_uri": "https://play.google.com/store/apps/details?id=com.donkeyrepublic.bike.android",
+      "id": "donkey_thun:23107",
+      "available": true,
+      "pickup_type": "station_based",
+      "station_name": "Alte Bernstrasse",
+      "station_address": ", ",
+      "station_postcode": "",
+      "station_status_installed": true,
+      "station_status_renting": true,
+      "station_status_returning": true,
+      "station_status_num_vehicle_available": 9,
+      "station_region_id": "donkey_thun:572",
+      "vehicle_type": [
+        "Bike",
+        "E-Bike",
+        "E-CargoBike"
+      ]
+    },
+    "featureId": "donkey_thun:23107",
+    "id": "donkey_thun:23107",
+    "layerBodId": "ch.bfe.sharedmobility",
+    "layerName": "Shared Mobility Angebote"
+  },
+  {
+    "geometry": {
+      "x": 9.630328,
+      "y": 47.42877,
+      "spatialReference": {
+        "wkid": 4326
+      }
+    },
+    "attributes": {
+      "provider_id": "dott_rorschach",
+      "provider_name": "Dott rorschach",
+      "provider_timezone": "Europe/Zurich",
+      "provider_apps_ios_store_uri": "https://apps.apple.com/app/id1440301673",
+      "provider_apps_android_store_uri": "https://play.google.com/store/apps/details?id=com.ridedott.rider",
+      "id": "dott_rorschach:5fd3caa6-905c-4377-b5c9-e5e51939f9a4",
+      "available": true,
+      "pickup_type": "station_based",
+      "station_name": "Berneckerstrasse",
+      "station_status_installed": true,
+      "station_status_renting": true,
+      "station_status_returning": true,
+      "station_status_num_vehicle_available": 0,
+      "station_region_id": "dott_rorschach:1f002223-dd87-452d-a22a-30d4861a1c78",
+      "vehicle_type": [
+        "E-Scooter",
+        "E-Bike"
+      ]
+    },
+    "featureId": "dott_rorschach:5fd3caa6-905c-4377-b5c9-e5e51939f9a4",
+    "id": "dott_rorschach:5fd3caa6-905c-4377-b5c9-e5e51939f9a4",
+    "layerBodId": "ch.bfe.sharedmobility",
+    "layerName": "Shared Mobility Angebote"
+  },
+  {
+    "geometry": {
       "x": 7.439382,
       "y": 46.94774,
       "spatialReference": {
@@ -21,41 +91,6 @@
       "station_address": "Bahnhofplatz 2, Postfach",
       "station_postcode": "3011",
       "station_status_installed": true,
-      "station_status_renting": false,
-      "station_status_returning": false,
-      "station_status_num_vehicle_available": 1,
-      "station_region_id": "carvelo2go:b33b7cef-c74d-4789-9a31-8586dcf47e11",
-      "vehicle_type": [
-        "E-CargoBike"
-      ]
-    },
-    "featureId": "carvelo2go:1c741450-02ed-412e-ce4d-bfd470da7281",
-    "id": "carvelo2go:1c741450-02ed-412e-ce4d-bfd470da7281",
-    "layerBodId": "ch.bfe.sharedmobility",
-    "layerName": "Shared Mobility Angebote"
-  },
-  {
-    "geometry": {
-      "x": 7.43624,
-      "y": 46.94668,
-      "spatialReference": {
-        "wkid": 4326
-      }
-    },
-    "attributes": {
-      "provider_id": "carvelo2go",
-      "provider_name": "carvelo eCargo-Bike Sharing",
-      "provider_phone": "058 827 34 14",
-      "provider_timezone": "Europe/Zurich",
-      "provider_apps_ios_store_uri": "https://itunes.apple.com/ch/app/carvelo2go/id1272672674?mt=8",
-      "provider_apps_android_store_uri": "https://play.google.com/store/apps/details?id=ch.carvelo2go.app",
-      "id": "carvelo2go:98c0dadf-cbe8-486e-f679-2a909a4cda0f",
-      "available": true,
-      "pickup_type": "station_based",
-      "station_name": "BoulderBad Muubeeri Bern",
-      "station_address": "",
-      "station_postcode": "3011",
-      "station_status_installed": true,
       "station_status_renting": true,
       "station_status_returning": true,
       "station_status_num_vehicle_available": 1,
@@ -64,44 +99,8 @@
         "E-CargoBike"
       ]
     },
-    "featureId": "carvelo2go:98c0dadf-cbe8-486e-f679-2a909a4cda0f",
-    "id": "carvelo2go:98c0dadf-cbe8-486e-f679-2a909a4cda0f",
-    "layerBodId": "ch.bfe.sharedmobility",
-    "layerName": "Shared Mobility Angebote"
-  },
-  {
-    "geometry": {
-      "x": 7.4235992,
-      "y": 46.944508,
-      "spatialReference": {
-        "wkid": 4326
-      }
-    },
-    "attributes": {
-      "provider_id": "carvelo2go",
-      "provider_name": "carvelo eCargo-Bike Sharing",
-      "provider_phone": "058 827 34 14",
-      "provider_timezone": "Europe/Zurich",
-      "provider_apps_ios_store_uri": "https://itunes.apple.com/ch/app/carvelo2go/id1272672674?mt=8",
-      "provider_apps_android_store_uri": "https://play.google.com/store/apps/details?id=ch.carvelo2go.app",
-      "id": "carvelo2go:f80bbc39-6071-4756-c596-2c124d54ebfd",
-      "available": true,
-      "pickup_type": "station_based",
-      "station_name": "BrockiShop Bern",
-      "station_address": "Schwarztorstrasse 115A",
-      "station_postcode": "3007",
-      "station_status_installed": true,
-      "station_status_renting": false,
-      "station_status_returning": false,
-      "station_status_num_vehicle_available": 2,
-      "station_region_id": "carvelo2go:b33b7cef-c74d-4789-9a31-8586dcf47e11",
-      "vehicle_type": [
-        "E-Car",
-        "E-CargoBike"
-      ]
-    },
-    "featureId": "carvelo2go:f80bbc39-6071-4756-c596-2c124d54ebfd",
-    "id": "carvelo2go:f80bbc39-6071-4756-c596-2c124d54ebfd",
+    "featureId": "carvelo2go:1c741450-02ed-412e-ce4d-bfd470da7281",
+    "id": "carvelo2go:1c741450-02ed-412e-ce4d-bfd470da7281",
     "layerBodId": "ch.bfe.sharedmobility",
     "layerName": "Shared Mobility Angebote"
   }
